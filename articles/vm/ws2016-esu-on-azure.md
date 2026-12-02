@@ -18,10 +18,13 @@ tags:
 ## Azure VM に対する Windows Server 2016 ESU の適用
 
 Azure VM に対する Windows Server 2016 ESU の適用について、多くのお問い合わせをいただいております。
-恐縮ながら 2026/12/2 の時点では、Azure VM での Windows Server 2016 ESU の利用方法 (適用手順など) については、情報が公開されておりません。
-恐れ入りますが、今後の情報公開をお待ちいただきますようお願いいたします。
+Azure VM での Windows Server 2016 ESU 提供は予定されているのもの、利用方法 (適用手順など) については、英語原文の公式ドキュメントに GA の際に提供されるといった点が記載されました。
 
-**情報が公開され次第、本記事でもその内容を記載・更新させていただきます。お手数ではございますが、最新情報が必要な際は、本記事を定期的にご確認いただけますと幸いです。**
+■ご参考：[How do I install ESU updates?](https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates#how-do-i-install-esu-updates-)
+
+> Information about Windows Server 2016 ESU installation and update delivery in Azure will be provided when generally available.
+
+つきましては GA の際の、情報公開をお待ちいただきますようお願いいたします。情報が公開され次第、本記事でもその内容を記載・更新させていただきます。
 
 ---
 ## ESU の料金について
@@ -34,6 +37,12 @@ Azure VM に対する Windows Server 2016 ESU の適用について、多くの�
 
 > [!TIP]
 > Azure 上の Windows Server 2012 / Windows Server 2012 R2 は ESU が無償でしたが、Windows Server 2016 ESU は Azure でも有償となります。
+
+加えて英語原文の公式ドキュメントにも、Windows Server 2016 ESU は Azure でも有償で提供される旨が明記されました。  
+
+■ご参考：[General questions for Windows Server 2016 ESUs](https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates#general-questions-for-windows-server-2016-esus)
+
+> Free ESUs on Azure aren't available for Windows Server 2016. Windows Server 2016 ESUs are a paid offering in Azure.
 
 ---
 ## Azure VM に対する Azure Arc を利用した ESU の適用について
