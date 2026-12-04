@@ -14,7 +14,7 @@
 <meta property="og:description" content="こんにちは、Azure テクニカル サポート チームの富田です。お客様より Azure Files Sync のトラブルシューティングのサポートリクエストをいただいた際に、調査のためログの採取をお願いすることがございます。本記事ではログの採取方法についてご紹介をさせていただきます。">
 <meta property="og:locale" content="ja_JP">
 <meta property="article:published_time" content="2024-11-07T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-02T05:56:21.196Z">
+<meta property="article:modified_time" content="2026-12-04T08:06:21.207Z">
 <meta property="article:author" content="Japan Azure IaaS Core Support Team">
 <meta property="article:tag" content="Storage">
 <meta name="twitter:card" content="summary">
@@ -102,7 +102,7 @@
         
         <a href="https://github.com/jpaztech/blog/issues/new?title=&body=%0A%0A---%0A%0A%23%23%23%23+Document+Details%0A%0A%E2%9A%A0+*Do+not+edit+this+section.%0A%0A*+ID%3A+21b7778a-deb3-53eb-93a3-c711b32bedfa%0A*+%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A+%5BAzure+File+Sync+%E3%81%AE%E3%83%AD%E3%82%B0%E6%8E%A1%E5%8F%96%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D%28https%3A%2F%2Fjpaztech.github.io%2Fblog%2Fstorage%2Fget-afs-logs%2F%29%0A*+Content+Source%3A+%5Barticles%2Fstorage%2Fget-afs-logs.md%5D%28https%3A%2F%2Fgithub.com%2Fjpaztech%2Fblog%2Fblob%2Fmaster%2Farticles%2Fstorage%2Fget-afs-logs.md%29%0A*+Author%3A+" class="article-github-issue-link" target="_blank" rel="noopener noreferrer">feedback</a>
         
-        <a data-url="https://jpaztech.github.io/blog/storage/get-afs-logs/" data-id="cuiduDG4N-_cYdGenDpTTJA3f" class="article-share-link">共有</a>
+        <a data-url="https://jpaztech.github.io/blog/storage/get-afs-logs/" data-id="cuidACwrTwRJcUp6FY8wvzZnV" class="article-share-link">共有</a>
       </div>
     
     <div class="article-entry" itemprop="articleBody">
@@ -117,7 +117,7 @@
 <li><a href=".#4-Debug-StorageSyncServer-AFSDiag%EF%BC%88%E3%83%AD%E3%82%B0%E3%81%A8%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B9%E3%82%92%E5%8F%8E%E9%9B%86%EF%BC%89">Debug-StorageSyncServer -AFSDiag（ログとトレースを収集）</a> </li>
 <li><a href=".#5-Azure-Files-Sync-%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%AD%E3%82%B0%E3%81%AE%E6%8E%A1%E5%8F%96">Azure Files Sync に関するイベントログの採取</a></li>
 </ol>
-<p>各ログの採取は問題の発生しているサーバーエンドポイントとなる Windows Server 上で PowerShell より実行をお願いいたします。<br>調査のためにすべてのログが必要といったわけではございませんので、担当エンジニアからご依頼させていただいたログを取得いただけますと幸いでございます。 </p>
+<p>各ログの採取は問題の発生しているサーバーエンドポイントとなる Windows Server 上で管理者権限の PowerShell より実行をお願いいたします。<br>調査のためにすべてのログが必要といったわけではございませんので、担当エンジニアからご依頼させていただいたログを取得いただけますと幸いでございます。 </p>
 <p>なお、公開ドキュメントにも Azure Files Sync のトラブルシューティングについての記載がございますので、ご自身でトラブルシューティング可能な点が無いかご確認いただくこともできます。 </p>
 <p>■ご参考：Azure File Sync のトラブルシューティング<br><a href="https://learn.microsoft.com/ja-jp/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot">https://learn.microsoft.com/ja-jp/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot</a></p>
 <div class="alert is-success"><p class="alert-title">ヒント</p><p>各コマンド実行前に Import-Module をしていますが、初回に Import-Module を 1 回のみ 実行することで、都度 Import-Module を実行する必要はございません。</p></div>
