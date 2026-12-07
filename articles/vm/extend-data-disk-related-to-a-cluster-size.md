@@ -37,6 +37,9 @@ Azure Windows VM において、データ ディスクの拡張方法に関し�
 
 しかしながら、この手順を実行する際にクラスター サイズが対応していない場合はエラーが発生するため、対処方法を以下の通りお伝えします。
 
+> [!TIP]
+> 条件によっては Azure VM のダウンタイム無しの拡張が可能になりました。  
+> [https://learn.microsoft.com/ja-jp/azure/virtual-machines/windows/expand-disks#expand-without-downtime](https://learn.microsoft.com/ja-jp/azure/virtual-machines/windows/expand-disks#expand-without-downtime)
 
 ## クラスター サイズが拡張したいボリューム サイズに対応していない場合
 ### 概要
@@ -111,7 +114,7 @@ Azure portal にて、対象の VM を選択します。
 例）
 
 ```shell
-robocopy F:\ G:\ /copyall
+robocopy F:\ G:\ /copyall /E
 ```
 
 #### 4. 既存ディスクをデタッチする
