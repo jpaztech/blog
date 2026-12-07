@@ -83,6 +83,13 @@ https://learn.microsoft.com/ja-jp/azure/virtual-machines/sizes/resize-vm
  
 高速ネットワークが有効になっているかゲスト OS 内から確認を行う手順について記載させていただきます。  
 詳細は以下のドキュメントをご確認いただきたく存じますが、簡単な確認方法としては Mellanox の NIC が増えている場合は、高速ネットワークが有効になっていると判断できます。  
+
+> [!TIP]
+> Microsoft Azure ネットワーク アダプター (MANA) コンポーネントが利用される場合が増えました。それぞれ確認方法は以下の通りです。  
+> Windows：   
+> [https://learn.microsoft.com/ja-jp/azure/virtual-network/accelerated-networking-mana-windows#check-the-status-of-mana-support](https://learn.microsoft.com/ja-jp/azure/virtual-network/accelerated-networking-mana-windows#check-the-status-of-mana-support)  
+> Linux：  
+> [https://learn.microsoft.com/ja-jp/azure/virtual-network/accelerated-networking-mana-linux#check-the-status-of-mana-support](https://learn.microsoft.com/ja-jp/azure/virtual-network/accelerated-networking-mana-linux#check-the-status-of-mana-support)
  
 ■ご参考：高速ネットワークが有効になっていることを確認します。（Windows）  
 https://learn.microsoft.com/ja-jp/azure/virtual-network/create-vm-accelerated-networking-cli?tabs=windows#confirm-that-accelerated-networking-is-enabled  
