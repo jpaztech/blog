@@ -32,7 +32,7 @@ Azure Windows VM において、データ ディスクの拡張方法に関し�
 参照箇所：Azure portal でマネージド ディスクのサイズを変更する
 
 #### 2. 仮想マシン内からボリュームを拡張する
-[公開情報：Azure 内の Windows VM に接続されている仮想ハード ディスクを拡張する - Azure Virtual Machines | Microsoft Docs](https://learn.microsoft.com/ja-jp/azure/virtual-machines/windows/expand-os-disk#using-disk-manager)
+[公開情報：Azure 内の Windows VM に接続されている仮想ハード ディスクを拡張する - Azure Virtual Machines | Microsoft Docs](https://learn.microsoft.com/ja-jp/azure/virtual-machines/windows/expand-disks#use-disk-manager)
 参照箇所：ディスク マネージャーの使用
 
 しかしながら、この手順を実行する際にクラスター サイズが対応していない場合はエラーが発生するため、対処方法を以下の通りお伝えします。
