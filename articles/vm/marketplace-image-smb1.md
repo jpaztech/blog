@@ -71,18 +71,16 @@ Azure Marketplace 上の Windows Seriver 2012 R2 以降のイメージを用い�
 こちらを参考に、ご検討くださいますようお願いいたします。
  
 - 仮想マシンを複製する場合
-　( 参考 ) Azure Resource Manager (ARM) 仮想マシンの複製方法のご紹介 (Part.1)
-　https://blogs.technet.microsoft.com/jpaztech/2018/09/21/arm-vm-replication-part-1/
-　( 参考 ) Azure Resource Manager (ARM) 仮想マシンの複製方法のご紹介 (Part.2)
-　https://blogs.technet.microsoft.com/jpaztech/2018/09/25/arm-vm-replication-part-2/
+　( 参考 ) VM 複製方法について [part.1/3] 2 つの方法の紹介
+　https://jpaztech.github.io/blog/vm/vm-replica-1/
  
 - 仮想マシンをローカルからアップロードする場合
 　( 参考 )Azure にアップロードする Windows VHD または VHDX を準備する
 　https://docs.microsoft.com/ja-jp/azure/virtual-machines/windows/prepare-for-upload-vhd-image
 　( 参考 )汎用化した VHD をアップロードして Azure で新しい VM を作成する
 　https://docs.microsoft.com/ja-jp/azure/virtual-machines/windows/upload-generalized-managed
-　( 参考 ) Azure 上の Windows Server 仮想マシンのライセンス認証
-　https://blogs.technet.microsoft.com/jpaztech/2017/10/25/activate_windowsvm_on_azure/ 
+　( 参考 ) Azure Windows VM の KMS ライセンス認証トラブルシューティングについて
+　https://jpaztech.github.io/blog/vm/kms-troubleshooting/
 
 上述の内容について、お客様 VM のセキュリティ向上のための施策であることとなり、何卒ご理解いただけますようお願いいたします。
 また、本稿が皆様のお役に立てれば幸いです。
