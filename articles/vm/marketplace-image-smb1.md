@@ -79,8 +79,6 @@ Azure Marketplace 上の Windows Seriver 2012 R2 以降のイメージを用い�
 　https://docs.microsoft.com/ja-jp/azure/virtual-machines/windows/prepare-for-upload-vhd-image
 　( 参考 )汎用化した VHD をアップロードして Azure で新しい VM を作成する
 　https://docs.microsoft.com/ja-jp/azure/virtual-machines/windows/upload-generalized-managed
-　( 参考 ) Azure Windows VM の KMS ライセンス認証トラブルシューティングについて
-　https://jpaztech.github.io/blog/vm/kms-troubleshooting/
 
 上述の内容について、お客様 VM のセキュリティ向上のための施策であることとなり、何卒ご理解いただけますようお願いいたします。
 また、本稿が皆様のお役に立てれば幸いです。
