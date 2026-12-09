@@ -23,17 +23,10 @@ Azure のディスクでは、ディスクのサイズに応じて性能（ス�
 今回 GA された Premium SSD のパフォーマンス レベルの機能では、ディスク サイズを変更することなく、数日間だけ上位のサイズと同じパフォーマンス レベルを得るといったことができる機能となっております。
 
 ## 制限事項
-公開ドキュメントより制限事項を以下に抜粋いたします。
+公開ドキュメントより最新の制限事項のご確認をお願いいたします。
 
-- 現在、この機能は Premium SSD でのみサポートされています。
-- ディスクのレベルを変更する前に、VM の割り当てを解除するか、実行中の VM からディスクを切断する必要があります。
-- P60、P70、P80 の各パフォーマンス レベルの使用は、4,096 GiB 以上のディスクに制限されています。
-- ディスクのパフォーマンス レベルは、12 時間ごとに 1 回だけダウングレードできます。
-
-> Azure portal を利用してパフォーマンス レベルを変更する
-> [https://docs.microsoft.com/ja-jp/azure/virtual-machines/disks-performance-tiers-portal](https://docs.microsoft.com/ja-jp/azure/virtual-machines/disks-performance-tiers-portal)
-> Change your performance tier using the Azure portal
-> [https://docs.microsoft.com/en-us/azure/virtual-machines/disks-performance-tiers-portal](https://docs.microsoft.com/en-us/azure/virtual-machines/disks-performance-tiers-portal)
+> 制限（ダウンタイムなしでパフォーマンス レベルを変更する）  
+> [https://learn.microsoft.com/ja-jp/azure/virtual-machines/disks-performance-tier#restrictions](https://learn.microsoft.com/ja-jp/azure/virtual-machines/disks-performance-tiers#restrictions)
 
 ## 使用方法
 ここでは Azure Portal からの設定方法、ならびに実際にパフォーマンスが向上している様子をご紹介いたします。Azure Portal だけではなく、Azure PowerShell, Azure CLI からも設定が行えますので、CUI で変更されたい場合には、公開ドキュメントのご参照をお願いいたします。
@@ -50,8 +43,7 @@ iometer を使用して P4 のデータディスクのスループットを計�
 ![](./introduction-performance-tier-ssd/originalthroughput.png)
 
 ### パフォーマンス レベルの変更
-1. VM の停止操作を行い、割り当て解除の状態にします。
-![](./introduction-performance-tier-ssd/deallocated.png)
+
 1. パフォーマンス レベルを変更されたいディスクを開き、[設定] - [サイズおよびパフォーマンス] にアクセスします。
 1. 下部にある [パフォーマンス レベル] のプルダウンより、変更されたいパフォーマンス レベルを選択します。ここでは P40 を選択し、[サイズ変更] をクリックします。
 ![](./introduction-performance-tier-ssd/performancelevel.png)
