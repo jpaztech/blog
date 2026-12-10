@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, Japan Azure IaaS Core Support Team</rights>
   <subtitle>日本マイクロソフトの Azure IaaS テクニカル サポート チームより、情報をお届けします！</subtitle>
   <title>Japan Azure IaaS Core Support Blog</title>
-  <updated>2026-12-10T06:44:34.947Z</updated>
+  <updated>2026-12-10T06:51:36.736Z</updated>
   <entry>
     <author>
       <name>Japan Azure IaaS Core Support Team</name>
@@ -18,7 +18,7 @@
     <category term="Network" scheme="https://jpaztech.github.io/blog/tags/Network/"/>
     <category term="VPN Gateway" scheme="https://jpaztech.github.io/blog/tags/VPN-Gateway/"/>
     <content>
-      <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの髙田です。</p><p>2026 年 6 月に VPN ゲートウェイの P2S VPN をご利用の一部のお客様に対して、ゲートウェイ ルート証明書の移行に関する通知 (Tracking ID: KHZ8-Z5Z) が送付されています。</p><p>本記事では、公開ドキュメントを補足する形で、ゲートウェイ ルート証明書の移行概要や必要な対応に加え、弊社サポート窓口で確認している特殊な環境にあるクライアント端末ごとの対応方法をご案内します。</p><span id="more"></span><hr><h2 id="はじめに"><a href="#はじめに" class="headerlink" title="はじめに"></a>はじめに</h2><h3 id="ゲートウェイ-ルート証明書の移行とは"><a href="#ゲートウェイ-ルート証明書の移行とは" class="headerlink" title="ゲートウェイ ルート証明書の移行とは"></a>ゲートウェイ ルート証明書の移行とは</h3><p>P2S VPN では、クライアント端末が P2S VPN クライアント プロファイルに含まれるルート証明書の情報をもとに、VPN ゲートウェイのサーバー証明書を検証することで、接続先の VPN ゲートウェイの正当性を確認しています。  </p><p>ゲートウェイ ルート証明書の移行とは、これまで一部の VPN ゲートウェイで使用されていた、ルート証明書「DigiCert Global Root CA」(以下、G1) にてチェーンされたサーバー証明書を、新しい世代のルート証明書「DigiCert Global Root G2」(以下、G2) でチェーンしたサーバー証明書へ切り替えるものです。<br>また、サーバー証明書の切り替えに伴い、クライアント端末に適用されている P2S VPN クライアント プロファイルも更新する必要がございます。</p><p>詳細は <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/point-to-site-about-gateway-certificate-migration">ゲートウェイ ルート証明書の移行と P2S VPN プロファイルの更新について - Azure VPN Gateway</a> をご参照ください。</p><p>なお、P2S VPN には役割の異なる 2 種類の「ルート証明書」がありますので、混同しないようご注意ください。<br>今回のゲートウェイ ルート証明書の移行の対象は、(1) のゲートウェイ ルート証明書のみです。</p><table><thead><tr><th></th><th>(1) ゲートウェイ ルート証明書</th><th>(2) クライアント認証用のルート証明書</th></tr></thead><tbody><tr><td>役割</td><td>クライアント端末が VPN ゲートウェイを検証する</td><td>VPN ゲートウェイがクライアントを検証する</td></tr><tr><td>管理</td><td>Microsoft</td><td>お客様 (Azure にアップロードしたもの)</td></tr><tr><td>関係する認証方式</td><td>すべて (証明書 &#x2F; Microsoft Entra ID &#x2F; RADIUS)</td><td>証明書認証のみ</td></tr><tr><td>今回の対応</td><td><strong>必要</strong></td><td><strong>不要</strong></td></tr></tbody></table><hr><h2 id="対応概要"><a href="#対応概要" class="headerlink" title="対応概要"></a>対応概要</h2><p>まずは以下のパターン A、B のどちらに該当するかをご確認いただき、該当する手順に従い <strong>2027 年 1 月 31 日まで</strong> に対応を完了してください。  </p><h4 id="パターン-A-通知を受け取り、既に-P2S-VPN-クライアント-プロファイルの更新を済ませている場合"><a href="#パターン-A-通知を受け取り、既に-P2S-VPN-クライアント-プロファイルの更新を済ませている場合" class="headerlink" title="パターン A: 通知を受け取り、既に P2S VPN クライアント プロファイルの更新を済ませている場合"></a>パターン A: 通知を受け取り、既に P2S VPN クライアント プロファイルの更新を済ませている場合</h4><p>以下、2 点のご確認をお願いいたします。</p><ul><li>クライアント端末：後述する ②.2 に記載しているシナリオに該当するクライアント端末の有無をご確認いただき、ある場合は対処方法に沿って追加のご対応をお願いいたします。</li><li>VPN ゲートウェイ：① の手順にて移行を促すバナーが表示されているかご確認いただき、表示されている場合は、②.3 (VPN ゲートウェイの移行) の実施をお願いいたします。</li></ul><h4 id="パターン-B-特に何も対応していない場合"><a href="#パターン-B-特に何も対応していない場合" class="headerlink" title="パターン B: 特に何も対応していない場合"></a>パターン B: 特に何も対応していない場合</h4><ul><li>① で移行が必要な VPN ゲートウェイかどうかを確認いただき、移行が必要な場合は ② の手順で対応をお願いいたします。</li></ul><h3 id="①-対象の-VPN-ゲートウェイかどうかの確認"><a href="#①-対象の-VPN-ゲートウェイかどうかの確認" class="headerlink" title="① 対象の VPN ゲートウェイかどうかの確認"></a>① 対象の VPN ゲートウェイかどうかの確認</h3><p>Azure Portal 上で対象の VPN ゲートウェイの画面を開き、[設定] &gt; [構成] に「Action required: Migrate your Point-to-Site VPN gateway.」というバナーが表示されているかを確認します。</p><p><img src="/blog/network/vpngw-G2migration/migration-banner.png"></p><h3 id="②-対象の-VPN-ゲートウェイだった場合、以下の手順で対応を進める"><a href="#②-対象の-VPN-ゲートウェイだった場合、以下の手順で対応を進める" class="headerlink" title="② 対象の VPN ゲートウェイだった場合、以下の手順で対応を進める"></a>② 対象の VPN ゲートウェイだった場合、以下の手順で対応を進める</h3><ul><li>②.1 P2S VPN クライアント プロファイルをダウンロード</li><li>②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する</li><li>②.3 VPN ゲートウェイの移行</li></ul><p>※ SSTP をご利用中の場合は、<strong>2027 年 3 月 31 日まで</strong> に IKEv2 または OpenVPN への移行も必要となります。<br>事前にトンネルの種類を変更してから最新の P2S VPN クライアント プロファイルをダウンロードいただくと、ゲートウェイ ルート証明書の移行も含め、クライアント端末への適用が 1 回で完了します。<br>詳細は <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/ikev2-openvpn-from-sstp">SSTP プロトコルの提供終了と接続の移行 - Azure VPN Gateway</a> をご参照ください。</p><hr><h2 id="対応詳細"><a href="#対応詳細" class="headerlink" title="対応詳細"></a>対応詳細</h2><p>① にて対象の VPN ゲートウェイであることを確認したうえで、以下の ②.1 ～ ②.3 の手順で対応をお願いいたします。</p><h3 id="②-1-P2S-VPN-クライアント-プロファイルをダウンロード"><a href="#②-1-P2S-VPN-クライアント-プロファイルをダウンロード" class="headerlink" title="②.1 P2S VPN クライアント プロファイルをダウンロード"></a>②.1 P2S VPN クライアント プロファイルをダウンロード</h3><p>Azure Portal から最新の P2S VPN クライアント プロファイルをダウンロードし、P2S VPN を利用するすべてのクライアント端末に配布してください。</p><h3 id="②-2-ダウンロードした新しいプロファイルをクライアント端末に適用する"><a href="#②-2-ダウンロードした新しいプロファイルをクライアント端末に適用する" class="headerlink" title="②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する"></a>②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する</h3><p>プロファイルは配布しただけでは反映されないため、各クライアント端末で新しいプロファイルを適用してください。<br>②.1、②.2 の手順は、<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/point-to-site-user-vpn-profile-update?tabs=vpn-gateway">VPN クライアント プロファイルを更新する方法 - Azure VPN Gateway</a> をご参照ください。</p><h4 id="環境別の対応"><a href="#環境別の対応" class="headerlink" title="環境別の対応"></a>環境別の対応</h4><p>基本的には、上記の公開ドキュメントにしたがって P2S VPN クライアント プロファイルを更新していただければ問題ございません。<br>ただし、一部の特殊な環境にあるクライアント端末については注意点がございます。<br>現在、弊社サポート窓口で確認している事例をご紹介しますので、該当するクライアント端末がないかご確認いただきますようお願いいたします。</p><h5 id="シナリオ-1-クライアント端末に-G2-がインストールされていない"><a href="#シナリオ-1-クライアント端末に-G2-がインストールされていない" class="headerlink" title="シナリオ 1: クライアント端末に G2 がインストールされていない"></a>シナリオ 1: クライアント端末に G2 がインストールされていない</h5><p>新しいプロファイルをクライアント端末に適用しても、G2 は自動的にはインストールされません。<br>そのため、各クライアント端末に G2 がインストールされているかをご確認ください。</p><p>Windows クライアント端末の場合は、<code>certlm.msc</code> を実行し、[信頼されたルート証明機関] &gt; [証明書] に「DigiCert Global Root G2」が表示されていれば、G2 はインストール済みです。<br>表示されていない場合は、以下の対処方法にしたがって G2 をインストールしてください。</p><p><strong>対処方法：</strong><br>プロファイルの Generic フォルダにある G2 の証明書ファイル (.cer) を、ローカル コンピューターの [信頼されたルート証明機関] にインストールしてください (管理者権限が必要です)。<br>Generic フォルダにない場合は、<a href="https://knowledge.digicert.com/general-information/digicert-trusted-root-authority-certificates">DigiCert 社のサイト</a> から入手できます。</p><h6 id="G2-の情報"><a href="#G2-の情報" class="headerlink" title="G2 の情報"></a>G2 の情報</h6><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>発行先 &#x2F; 発行者</td><td>DigiCert Global Root G2</td></tr><tr><td>拇印 (SHA-1)</td><td><code>DF3C24F9BFD666761B268073FE06D1CC8D4F82A4</code></td></tr><tr><td>有効期間</td><td>2013&#x2F;08&#x2F;01 ～ 2038&#x2F;01&#x2F;15</td></tr></tbody></table><p>証明書を開くと、以下のように表示されます (拇印は [詳細] タブで確認できます)。</p><p><img src="/blog/network/vpngw-G2migration/G2cert.png"></p><h5 id="シナリオ-2-Windows-ネイティブ-クライアントを利用しているが、VpnClientSetupAmd64-exe-の実行ではなく手動で-P2S-VPN-を構成している"><a href="#シナリオ-2-Windows-ネイティブ-クライアントを利用しているが、VpnClientSetupAmd64-exe-の実行ではなく手動で-P2S-VPN-を構成している" class="headerlink" title="シナリオ 2: Windows ネイティブ クライアントを利用しているが、VpnClientSetupAmd64.exe の実行ではなく手動で P2S VPN を構成している"></a>シナリオ 2: Windows ネイティブ クライアントを利用しているが、VpnClientSetupAmd64.exe の実行ではなく手動で P2S VPN を構成している</h5><p>Windows の [設定] &gt; [ネットワークとインターネット] &gt; [VPN] &gt; [VPN を追加] から、手動で VPN 接続を追加している場合が該当します。</p><p><img src="/blog/network/vpngw-G2migration/manual-vpn.png"></p><p><strong>対処方法：</strong><br>手動で構成した VPN 接続の場合も、VpnClientSetupAmd64.exe の実行が必要となります。</p><h5 id="シナリオ-3-Always-On-VPN-を利用している"><a href="#シナリオ-3-Always-On-VPN-を利用している" class="headerlink" title="シナリオ 3: Always On VPN を利用している"></a>シナリオ 3: Always On VPN を利用している</h5><p><strong>対処方法：</strong><br>ダウンロードした新しいプロファイルの VpnSettings.xml をもとに VPNProfile.xml を作成し、構成スクリプトを再実行いただきますようお願いいたします (<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-howto-always-on-user-tunnel">ユーザー トンネル</a> &#x2F; <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-howto-always-on-device-tunnel">デバイス トンネル</a>)。</p><h5 id="シナリオ-4-一般ユーザー権限で-Windows-ネイティブ-クライアントによる-VPN-接続を行っている"><a href="#シナリオ-4-一般ユーザー権限で-Windows-ネイティブ-クライアントによる-VPN-接続を行っている" class="headerlink" title="シナリオ 4: 一般ユーザー権限で Windows ネイティブ クライアントによる VPN 接続を行っている"></a>シナリオ 4: 一般ユーザー権限で Windows ネイティブ クライアントによる VPN 接続を行っている</h5><p>VpnClientSetupAmd64.exe で作成した VPN 接続は、管理者権限がないと接続できません 。(アクセスが拒否されました、と表示されます)。</p><p><strong>対処方法：</strong><br>VpnClientSetupAmd64.exe の代わりに、プロファイルの WindowsPowershell フォルダにある VpnProfileSetup.ps1 を利用者 (一般ユーザー) の権限で実行してください。<br>その利用者用の VPN プロファイルが作成され、一般ユーザー権限のまま接続できます。</p><h3 id="②-3-VPN-ゲートウェイの移行"><a href="#②-3-VPN-ゲートウェイの移行" class="headerlink" title="②.3 VPN ゲートウェイの移行"></a>②.3 VPN ゲートウェイの移行</h3><p>②.1、②.2 の対応がすべてのクライアント端末で完了したら、VPN ゲートウェイを移行します。<br>移行は、Azure Portal で対象の VPN ゲートウェイを開き、[設定] &gt; [構成] の [ポイント対サイト プロファイルの移行] タブから行います。<br>手順の詳細は、<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/how-to-migrate-gateway-root-certificate">P2Sゲートウェイ用のゲートウェイルート証明書の移行方法 - Azure VPN Gateway</a> をご参照ください。</p><p><img src="/blog/network/vpngw-G2migration/portal-migration.png"></p><hr><h2 id="移行に関するよくあるご質問"><a href="#移行に関するよくあるご質問" class="headerlink" title="移行に関するよくあるご質問"></a>移行に関するよくあるご質問</h2><h3 id="Q1-2027-年-1-月-31-日までに移行しなかった場合は、どうなりますか？"><a href="#Q1-2027-年-1-月-31-日までに移行しなかった場合は、どうなりますか？" class="headerlink" title="Q1. 2027 年 1 月 31 日までに移行しなかった場合は、どうなりますか？"></a>Q1. 2027 年 1 月 31 日までに移行しなかった場合は、どうなりますか？</h3><p><strong>A.</strong> 2027 年 2 月以降に、Microsoft がバックエンドで移行を実施する予定です。<br>この場合は移行のタイミングを選べず、その時点で新しいプロファイルが適用されていない端末からは接続ができなくなります。</p><h3 id="Q2-移行の操作-Prepare-Migrate-Commit-によって、既存の-P2S-接続や-S2S-接続に影響はありますか？"><a href="#Q2-移行の操作-Prepare-Migrate-Commit-によって、既存の-P2S-接続や-S2S-接続に影響はありますか？" class="headerlink" title="Q2. 移行の操作 ([Prepare] &#x2F; [Migrate] &#x2F; [Commit]) によって、既存の P2S 接続や S2S 接続に影響はありますか？"></a>Q2. 移行の操作 ([Prepare] &#x2F; [Migrate] &#x2F; [Commit]) によって、既存の P2S 接続や S2S 接続に影響はありますか？</h3><p><strong>A.</strong> 移行の操作により、既存の P2S 接続や S2S 接続に一時的な影響が発生することが想定されます。<br>メンテナンス時間を設けたうえで、移行を実施いただくことを推奨します。<br>なお、新しいプロファイルが適用されていない端末は、[Migrate] の実行後に接続ができなくなる可能性があります。</p><h3 id="Q3-移行を促すバナーが表示されていますが、-Prepare-を選択すると「Gateway-is-not-currently-supported-for-migration」と表示されます。どうすればよいですか？"><a href="#Q3-移行を促すバナーが表示されていますが、-Prepare-を選択すると「Gateway-is-not-currently-supported-for-migration」と表示されます。どうすればよいですか？" class="headerlink" title="Q3. 移行を促すバナーが表示されていますが、[Prepare] を選択すると「Gateway is not currently supported for migration」と表示されます。どうすればよいですか？"></a>Q3. 移行を促すバナーが表示されていますが、[Prepare] を選択すると「Gateway is not currently supported for migration」と表示されます。どうすればよいですか？</h3><p><strong>A.</strong> 2026 年 12 月時点で、一部の VPN ゲートウェイは Azure Portal からの移行の対象外となっています。<br>公開ドキュメントの FAQ のとおり、このメッセージが表示された場合は、移行を進めずにそのままお待ちください。</p><h3 id="Q4-新しいプロファイルを適用する際に、既存の-VPN-プロファイルを削除する必要はありますか？"><a href="#Q4-新しいプロファイルを適用する際に、既存の-VPN-プロファイルを削除する必要はありますか？" class="headerlink" title="Q4. 新しいプロファイルを適用する際に、既存の VPN プロファイルを削除する必要はありますか？"></a>Q4. 新しいプロファイルを適用する際に、既存の VPN プロファイルを削除する必要はありますか？</h3><p><strong>A.</strong> いいえ、既存の VPN プロファイルを削除する必要はございません。<br>新しいプロファイルの VpnClientSetupAmd64.exe を実行するか、XML ファイルをインポートしていただければ問題ございません。</p><hr><p>本記事が皆様のお役に立てれば幸いです。</p><p>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</p>]]>
+      <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの髙田です。</p><p>2026 年 6 月に VPN ゲートウェイの P2S VPN をご利用の一部のお客様に対して、ゲートウェイ ルート証明書の移行に関する通知 (Tracking ID: KHZ8-Z5Z) が送付されています。</p><p>本記事では、公開ドキュメントを補足する形で、ゲートウェイ ルート証明書の移行概要や必要な対応に加え、弊社サポート窓口で確認している特殊な環境にあるクライアント端末ごとの対応方法をご案内します。</p><span id="more"></span><hr><h2 id="はじめに"><a href="#はじめに" class="headerlink" title="はじめに"></a>はじめに</h2><h3 id="ゲートウェイ-ルート証明書の移行とは"><a href="#ゲートウェイ-ルート証明書の移行とは" class="headerlink" title="ゲートウェイ ルート証明書の移行とは"></a>ゲートウェイ ルート証明書の移行とは</h3><p>P2S VPN では、クライアント端末が P2S VPN クライアント プロファイルに含まれるルート証明書の情報をもとに、VPN ゲートウェイのサーバー証明書を検証することで、接続先の VPN ゲートウェイの正当性を確認しています。  </p><p>ゲートウェイ ルート証明書の移行とは、これまで一部の VPN ゲートウェイで使用されていた、ルート証明書「DigiCert Global Root CA」(以下、G1) にてチェーンされたサーバー証明書を、新しい世代のルート証明書「DigiCert Global Root G2」(以下、G2) でチェーンしたサーバー証明書へ切り替えるものです。<br>また、サーバー証明書の切り替えに伴い、クライアント端末に適用されている P2S VPN クライアント プロファイルも更新する必要がございます。</p><p>詳細は <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/point-to-site-about-gateway-certificate-migration">ゲートウェイ ルート証明書の移行と P2S VPN プロファイルの更新について - Azure VPN Gateway</a> をご参照ください。</p><p>なお、P2S VPN には役割の異なる 2 種類の「ルート証明書」がありますので、混同しないようご注意ください。<br>今回のゲートウェイ ルート証明書の移行の対象は、(1) のゲートウェイ ルート証明書のみです。</p><table><thead><tr><th></th><th>(1) ゲートウェイ ルート証明書</th><th>(2) クライアント認証用のルート証明書</th></tr></thead><tbody><tr><td>役割</td><td>クライアント端末が VPN ゲートウェイを検証する</td><td>VPN ゲートウェイがクライアントを検証する</td></tr><tr><td>管理</td><td>Microsoft</td><td>お客様 (Azure にアップロードしたもの)</td></tr><tr><td>関係する認証方式</td><td>すべて (証明書 &#x2F; Microsoft Entra ID &#x2F; RADIUS)</td><td>証明書認証のみ</td></tr><tr><td>今回の対応</td><td><strong>必要</strong></td><td><strong>不要</strong></td></tr></tbody></table><hr><h2 id="対応概要"><a href="#対応概要" class="headerlink" title="対応概要"></a>対応概要</h2><p>まずは以下のパターン A、B のどちらに該当するかをご確認いただき、該当する手順に従い <strong>2027 年 1 月 31 日まで</strong> に対応を完了してください。  </p><h4 id="パターン-A-通知を受け取り、既に-P2S-VPN-クライアント-プロファイルの更新を済ませている場合"><a href="#パターン-A-通知を受け取り、既に-P2S-VPN-クライアント-プロファイルの更新を済ませている場合" class="headerlink" title="パターン A: 通知を受け取り、既に P2S VPN クライアント プロファイルの更新を済ませている場合"></a>パターン A: 通知を受け取り、既に P2S VPN クライアント プロファイルの更新を済ませている場合</h4><p>以下、2 点のご確認をお願いいたします。</p><ul><li>クライアント端末：後述する ②.2 に記載しているシナリオに該当するクライアント端末の有無をご確認いただき、ある場合は対処方法に沿って追加のご対応をお願いいたします。</li><li>VPN ゲートウェイ：① の手順にて移行を促すバナーが表示されているかご確認いただき、表示されている場合は、②.3 (VPN ゲートウェイの移行) の実施をお願いいたします。</li></ul><h4 id="パターン-B-特に何も対応していない場合"><a href="#パターン-B-特に何も対応していない場合" class="headerlink" title="パターン B: 特に何も対応していない場合"></a>パターン B: 特に何も対応していない場合</h4><ul><li>① で移行が必要な VPN ゲートウェイかどうかを確認いただき、移行が必要な場合は ② の手順で対応をお願いいたします。</li></ul><h3 id="①-対象の-VPN-ゲートウェイかどうかの確認"><a href="#①-対象の-VPN-ゲートウェイかどうかの確認" class="headerlink" title="① 対象の VPN ゲートウェイかどうかの確認"></a>① 対象の VPN ゲートウェイかどうかの確認</h3><p>Azure Portal 上で対象の VPN ゲートウェイの画面を開き、[設定] &gt; [構成] に「Action required: Migrate your Point-to-Site VPN gateway.」というバナーが表示されているかを確認します。</p><p><img src="/blog/network/vpngw-G2migration/migration-banner.png"></p><h3 id="②-対象の-VPN-ゲートウェイだった場合、以下の手順で対応を進める"><a href="#②-対象の-VPN-ゲートウェイだった場合、以下の手順で対応を進める" class="headerlink" title="② 対象の VPN ゲートウェイだった場合、以下の手順で対応を進める"></a>② 対象の VPN ゲートウェイだった場合、以下の手順で対応を進める</h3><ul><li>②.1 P2S VPN クライアント プロファイルをダウンロード</li><li>②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する</li><li>②.3 VPN ゲートウェイの移行</li></ul><p>※ SSTP をご利用中の場合は、<strong>2027 年 3 月 31 日まで</strong> に IKEv2 または OpenVPN への移行も必要となります。<br>事前にトンネルの種類を変更してから最新の P2S VPN クライアント プロファイルをダウンロードいただくと、ゲートウェイ ルート証明書の移行も含め、クライアント端末への適用が 1 回で完了します。<br>詳細は <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/ikev2-openvpn-from-sstp">SSTP プロトコルの提供終了と接続の移行 - Azure VPN Gateway</a> をご参照ください。</p><hr><h2 id="対応詳細"><a href="#対応詳細" class="headerlink" title="対応詳細"></a>対応詳細</h2><p>① にて対象の VPN ゲートウェイであることを確認したうえで、以下の ②.1 ～ ②.3 の手順で対応をお願いいたします。</p><h3 id="②-1-P2S-VPN-クライアント-プロファイルをダウンロード"><a href="#②-1-P2S-VPN-クライアント-プロファイルをダウンロード" class="headerlink" title="②.1 P2S VPN クライアント プロファイルをダウンロード"></a>②.1 P2S VPN クライアント プロファイルをダウンロード</h3><p>Azure Portal から最新の P2S VPN クライアント プロファイルをダウンロードし、P2S VPN を利用するすべてのクライアント端末に配布してください。</p><h3 id="②-2-ダウンロードした新しいプロファイルをクライアント端末に適用する"><a href="#②-2-ダウンロードした新しいプロファイルをクライアント端末に適用する" class="headerlink" title="②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する"></a>②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する</h3><p>プロファイルは配布しただけでは反映されないため、各クライアント端末で新しいプロファイルを適用してください。<br>②.1、②.2 の手順は、<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/point-to-site-user-vpn-profile-update?tabs=vpn-gateway">VPN クライアント プロファイルを更新する方法 - Azure VPN Gateway</a> をご参照ください。</p><h4 id="環境別の対応"><a href="#環境別の対応" class="headerlink" title="環境別の対応"></a>環境別の対応</h4><p>基本的には、上記の公開ドキュメントにしたがって P2S VPN クライアント プロファイルを更新していただければ問題ございません。<br>ただし、一部の特殊な環境にあるクライアント端末については注意点がございます。<br>現在、弊社サポート窓口で確認している事例をご紹介しますので、該当するクライアント端末がないかご確認いただきますようお願いいたします。</p><h5 id="シナリオ-1-クライアント端末に-G2-がインストールされていない"><a href="#シナリオ-1-クライアント端末に-G2-がインストールされていない" class="headerlink" title="シナリオ 1: クライアント端末に G2 がインストールされていない"></a>シナリオ 1: クライアント端末に G2 がインストールされていない</h5><p>新しいプロファイルをクライアント端末に適用しても、G2 は自動的にはインストールされません。<br>そのため、各クライアント端末に G2 がインストールされているかをご確認ください。</p><p>Windows クライアント端末の場合は、<code>certlm.msc</code> を実行し、[信頼されたルート証明機関] &gt; [証明書] に「DigiCert Global Root G2」が表示されていれば、G2 はインストール済みです。<br>表示されていない場合は、以下の対処方法にしたがって G2 をインストールしてください。</p><p><strong>対処方法：</strong><br>プロファイルの Generic フォルダにある G2 の証明書ファイル (.cer) を、ローカル コンピューターの [信頼されたルート証明機関] にインストールしてください (管理者権限が必要です)。<br>Generic フォルダにない場合は、<a href="https://knowledge.digicert.com/general-information/digicert-trusted-root-authority-certificates">DigiCert 社のサイト</a> から入手できます。</p><h6 id="G2-の情報"><a href="#G2-の情報" class="headerlink" title="G2 の情報"></a>G2 の情報</h6><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>発行先 &#x2F; 発行者</td><td>DigiCert Global Root G2</td></tr><tr><td>拇印 (SHA-1)</td><td><code>DF3C24F9BFD666761B268073FE06D1CC8D4F82A4</code></td></tr><tr><td>有効期間</td><td>2013&#x2F;08&#x2F;01 ～ 2038&#x2F;01&#x2F;15</td></tr></tbody></table><p>証明書を開くと、以下のように表示されます (拇印は [詳細] タブで確認できます)。</p><p><img src="/blog/network/vpngw-G2migration/G2cert.png"></p><h5 id="シナリオ-2-Windows-ネイティブ-クライアントを利用しているが、VpnClientSetupAmd64-exe-の実行ではなく手動で-P2S-VPN-を構成している"><a href="#シナリオ-2-Windows-ネイティブ-クライアントを利用しているが、VpnClientSetupAmd64-exe-の実行ではなく手動で-P2S-VPN-を構成している" class="headerlink" title="シナリオ 2: Windows ネイティブ クライアントを利用しているが、VpnClientSetupAmd64.exe の実行ではなく手動で P2S VPN を構成している"></a>シナリオ 2: Windows ネイティブ クライアントを利用しているが、VpnClientSetupAmd64.exe の実行ではなく手動で P2S VPN を構成している</h5><p>Windows の [設定] &gt; [ネットワークとインターネット] &gt; [VPN] &gt; [VPN を追加] から、手動で VPN 接続を追加している場合が該当します。</p><p><img src="/blog/network/vpngw-G2migration/manual-vpn.png"></p><p><strong>対処方法：</strong><br>手動で構成した VPN 接続の場合も、VpnClientSetupAmd64.exe の実行が必要となります。</p><h5 id="シナリオ-3-Always-On-VPN-を利用している"><a href="#シナリオ-3-Always-On-VPN-を利用している" class="headerlink" title="シナリオ 3: Always On VPN を利用している"></a>シナリオ 3: Always On VPN を利用している</h5><p><strong>対処方法：</strong><br>ダウンロードした新しいプロファイルの VpnSettings.xml をもとに VPNProfile.xml を作成し、構成スクリプトを再実行いただきますようお願いいたします (<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-howto-always-on-user-tunnel">ユーザー トンネル</a> &#x2F; <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-howto-always-on-device-tunnel">デバイス トンネル</a>)。</p><h5 id="シナリオ-4-一般ユーザー権限で-Windows-ネイティブ-クライアントによる-VPN-接続を行っている"><a href="#シナリオ-4-一般ユーザー権限で-Windows-ネイティブ-クライアントによる-VPN-接続を行っている" class="headerlink" title="シナリオ 4: 一般ユーザー権限で Windows ネイティブ クライアントによる VPN 接続を行っている"></a>シナリオ 4: 一般ユーザー権限で Windows ネイティブ クライアントによる VPN 接続を行っている</h5><p>VpnClientSetupAmd64.exe で作成した VPN 接続は、管理者権限がないと接続できません 。(アクセスが拒否されました、と表示されます)。</p><p><strong>対処方法：</strong><br>VpnClientSetupAmd64.exe の代わりに、プロファイルの WindowsPowershell フォルダにある VpnProfileSetup.ps1 を利用者 (一般ユーザー) の権限で実行してください。<br>その利用者用の VPN プロファイルが作成され、一般ユーザー権限のまま接続できます。</p><h3 id="②-3-VPN-ゲートウェイの移行"><a href="#②-3-VPN-ゲートウェイの移行" class="headerlink" title="②.3 VPN ゲートウェイの移行"></a>②.3 VPN ゲートウェイの移行</h3><p>②.1、②.2 の対応がすべてのクライアント端末で完了したら、VPN ゲートウェイを移行します。<br>移行は、Azure Portal で対象の VPN ゲートウェイを開き、[設定] &gt; [構成] の [ポイント対サイト プロファイルの移行] タブから行います。<br>手順の詳細は、<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/how-to-migrate-gateway-root-certificate">P2Sゲートウェイ用のゲートウェイルート証明書の移行方法 - Azure VPN Gateway</a> をご参照ください。</p><p><img src="/blog/network/vpngw-G2migration/portal-migration.png"></p><hr><h2 id="移行に関するよくあるご質問"><a href="#移行に関するよくあるご質問" class="headerlink" title="移行に関するよくあるご質問"></a>移行に関するよくあるご質問</h2><h3 id="Q1-2027-年-1-月-31-日までに移行しなかった場合は、どうなりますか？"><a href="#Q1-2027-年-1-月-31-日までに移行しなかった場合は、どうなりますか？" class="headerlink" title="Q1. 2027 年 1 月 31 日までに移行しなかった場合は、どうなりますか？"></a>Q1. 2027 年 1 月 31 日までに移行しなかった場合は、どうなりますか？</h3><p><strong>A.</strong> 2027 年 2 月以降に、Microsoft がバックエンドで移行を実施する予定です。<br>この場合は移行のタイミングを選べず、その時点で新しいプロファイルが適用されていない端末からは接続ができなくなります。</p><h3 id="Q2-移行の操作-Prepare-Migrate-Commit-によって、既存の-P2S-接続や-S2S-接続に影響はありますか？"><a href="#Q2-移行の操作-Prepare-Migrate-Commit-によって、既存の-P2S-接続や-S2S-接続に影響はありますか？" class="headerlink" title="Q2. 移行の操作 ([Prepare] &#x2F; [Migrate] &#x2F; [Commit]) によって、既存の P2S 接続や S2S 接続に影響はありますか？"></a>Q2. 移行の操作 ([Prepare] &#x2F; [Migrate] &#x2F; [Commit]) によって、既存の P2S 接続や S2S 接続に影響はありますか？</h3><p><strong>A.</strong> 移行の操作により、既存の P2S 接続や S2S 接続に一時的な影響が発生することが想定されます。<br>メンテナンス時間を設けたうえで、移行を実施いただくことを推奨します。<br>なお、新しいプロファイルが適用されていない端末は、[Migrate] の実行後に接続ができなくなる可能性があります。</p><h3 id="Q3-移行を促すバナーが表示されていますが、-Prepare-を選択すると「Gateway-is-not-currently-supported-for-migration」と表示されます。どうすればよいですか？"><a href="#Q3-移行を促すバナーが表示されていますが、-Prepare-を選択すると「Gateway-is-not-currently-supported-for-migration」と表示されます。どうすればよいですか？" class="headerlink" title="Q3. 移行を促すバナーが表示されていますが、[Prepare] を選択すると「Gateway is not currently supported for migration」と表示されます。どうすればよいですか？"></a>Q3. 移行を促すバナーが表示されていますが、[Prepare] を選択すると「Gateway is not currently supported for migration」と表示されます。どうすればよいですか？</h3><p><strong>A.</strong> 2026 年 12 月時点で、一部の VPN ゲートウェイは Azure Portal からの移行の対象外となっています。<br>公開ドキュメントの FAQ のとおり、このメッセージが表示された場合は、移行を進めずにそのままお待ちください。</p><h3 id="Q4-新しいプロファイルを適用する際に、既存の-VPN-プロファイルを削除する必要はありますか？"><a href="#Q4-新しいプロファイルを適用する際に、既存の-VPN-プロファイルを削除する必要はありますか？" class="headerlink" title="Q4. 新しいプロファイルを適用する際に、既存の VPN プロファイルを削除する必要はありますか？"></a>Q4. 新しいプロファイルを適用する際に、既存の VPN プロファイルを削除する必要はありますか？</h3><p><strong>A.</strong> いいえ、既存の VPN プロファイルを削除する必要はございません。<br>新しいプロファイルの VpnClientSetupAmd64.exe を実行するか、XML ファイルをインポートしていただければ問題ございません。</p><hr><p>本記事が皆様のお役に立てれば幸いです。</p>]]>
     </content>
     <id>https://jpaztech.github.io/blog/network/vpngw-G2migration/</id>
     <link href="https://jpaztech.github.io/blog/network/vpngw-G2migration/"/>
@@ -29,7 +29,7 @@
 <p>本記事では、公開ドキュメントを補足する形で、ゲートウェイ ルート証明書の移行概要や必要な対応に加え、弊社サポート窓口で確認している特殊な環境にあるクライアント端末ごとの対応方法をご案内します。</p>]]>
     </summary>
     <title>P2S VPN ゲートウェイ ルート証明書の移行について</title>
-    <updated>2026-12-10T06:44:34.947Z</updated>
+    <updated>2026-12-10T06:51:36.736Z</updated>
   </entry>
   <entry>
     <author>
@@ -88,7 +88,7 @@
       <![CDATA[<div class="alert is-info"><p class="alert-title">Note</p><p>Application Gateway v1 は 2026 年 4 月 28 日をもって廃止となりました。</p><p>このため本記事では Applicati]]>
     </summary>
     <title>Application Gateway 設定変更の影響</title>
-    <updated>2026-12-10T06:44:34.876Z</updated>
+    <updated>2026-12-10T06:51:36.675Z</updated>
   </entry>
   <entry>
     <author>
@@ -128,7 +128,7 @@
 <p>本記事では、通知内容の日本語抄訳に加え、対応が必要なお客様の条件や具体的な手順をわかりやすく整理してご案内いたします。</p>]]>
     </summary>
     <title>Tracking ID_5RWW-K4G の通知に関するアナウンスの補足</title>
-    <updated>2026-12-10T06:44:34.935Z</updated>
+    <updated>2026-12-10T06:51:36.722Z</updated>
   </entry>
   <entry>
     <author>
@@ -148,7 +148,7 @@
 <p><a h]]>
     </summary>
     <title>Active / Active で構成された VPN Gateway における Basic SKU の Public IP アドレスのマイグレーションについて</title>
-    <updated>2026-12-10T06:44:34.947Z</updated>
+    <updated>2026-12-10T06:51:36.737Z</updated>
   </entry>
   <entry>
     <author>
@@ -167,7 +167,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの箕輪です。<br>プライベート DNS ゾーンは、仮想ネットワーク上で任意のゾーン名やプライベート エンドポイントで利用する privatelink サブドメインの名前解決を提供する DNS サービスで、仮想ネットワーク上に展開されたリソースの名前解決に影響を与えます。<br>その中で、内部 Azure API Management を利用しているシナリオで、プライベート DNS ゾーンの構成によって Azure サービスへの名前解決が意図せず失敗し接続ができない事象が発生し得ます。このブログでは、要因と考えられる対応策についてご紹介します。</p>]]>
     </summary>
     <title>プライベート DNS ゾーンと内部 Azure API Management を組み合わせる時のベストプラクティス</title>
-    <updated>2026-12-10T06:44:34.940Z</updated>
+    <updated>2026-12-10T06:51:36.727Z</updated>
   </entry>
   <entry>
     <author>
@@ -210,7 +210,7 @@
 <p>Azure ロードバランサー利用時に想定した動作ができないといった時に制]]>
     </summary>
     <title>Azure ロードバランサー利用時の注意点</title>
-    <updated>2026-12-10T06:44:34.793Z</updated>
+    <updated>2026-12-10T06:51:36.580Z</updated>
   </entry>
   <entry>
     <author>
@@ -228,7 +228,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームです。<BR><br>この記事では、Azure VPN Gateway において Basic SKU の Public IP アドレスを使用している場合の標準的なマイグレーション手順と作業時の注意点をご紹介します。<BR><br>また、この記事でご紹介する内容は動画でもご紹介しております。<BR><br>動画では Azure Portal を使用して実際に移行する手順をご確認いただけますので、こちらも併せてご活用ください。<BR></p>]]>
     </summary>
     <title>Basic SKU の Public IP アドレスを使用している Azure VPN Gateway のマイグレーションについて（Basic SKU VPN Gatewayは除く）</title>
-    <updated>2026-12-10T06:44:34.950Z</updated>
+    <updated>2026-12-10T06:51:36.742Z</updated>
   </entry>
   <entry>
     <author>
@@ -246,7 +246,7 @@
       <![CDATA[<div class="alert is-info"><p class="alert-title">Note</p><p>2026 年 3 月現在、本記事で解説している方法は EnableApplicationGatewayNetworkIsolation 機能が有効化された A]]>
     </summary>
     <title>Application Gateway でサブネットを変更する方法</title>
-    <updated>2026-12-10T06:44:34.886Z</updated>
+    <updated>2026-12-10T06:51:36.686Z</updated>
   </entry>
   <entry>
     <author>
@@ -265,7 +265,7 @@
 <p>本記事では、Application Gateway V1 SKU から V2 SKU への移行に関するよくあるお問い合わせについてご紹介します。</p>]]>
     </summary>
     <title>Application Gateway V1 SKU から V2 SKU への移行に関するよくあるお問い合わせ</title>
-    <updated>2026-12-10T06:44:34.879Z</updated>
+    <updated>2026-12-10T06:51:36.680Z</updated>
   </entry>
   <entry>
     <author>
@@ -282,7 +282,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>2028 年に幾つかの古い VM サイズ（D, Ds, Dv2, Dsv2, Ls および F, Fs, Fsv2, Lsv2, G, Gs, Av2, Amv2, B シリーズ）のリタイアが予定されて]]>
     </summary>
     <title>2028 年にリタイア予定の Azure VM サイズについて（D, Ds, Dv2, Dsv2, Ls および F, Fs, Fsv2, Lsv2, G, Gs, Av2, Amv2, B シリーズ）</title>
-    <updated>2026-12-10T06:44:35.041Z</updated>
+    <updated>2026-12-10T06:51:36.862Z</updated>
   </entry>
   <entry>
     <author>
@@ -304,7 +304,7 @@
 <]]>
     </summary>
     <title>NVMe ディスクコントローラー必須の Azure VM サイズについて（Dsv5 から Dsv6 サイズへの変更など）</title>
-    <updated>2026-12-10T06:44:35.185Z</updated>
+    <updated>2026-12-10T06:51:37.055Z</updated>
   </entry>
   <entry>
     <author>
@@ -321,7 +321,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>一部のお客様に <strong>TRACKING ID : J_Z9-7QZ</strong> として「Action required: Update certificates for Azure In]]>
     </summary>
     <title>Action required：Update certificates for Azure Instance Metadata Service の通知の補足</title>
-    <updated>2026-12-10T06:44:35.169Z</updated>
+    <updated>2026-12-10T06:51:37.034Z</updated>
   </entry>
   <entry>
     <author>
@@ -343,7 +343,7 @@
 <p>今回は日本時間 2025 年 10月 17 日に GA (General Availability) されたプレスケーリング機能 (事前スケーリング機能) について紹介します。</p>]]>
     </summary>
     <title>Azure Firewall のプレスケーリング機能 (事前スケーリング機能) について</title>
-    <updated>2026-12-10T06:44:34.924Z</updated>
+    <updated>2026-12-10T06:51:36.709Z</updated>
   </entry>
   <entry>
     <author>
@@ -361,7 +361,7 @@
 <p>本記事では、Microsoft Azure サポートにおける、アドバイザリ区分のお問い合わせにおける対応範囲とベストプラクティスについてご説明します。</p>]]>
     </summary>
     <title>Azure サポートにおけるアドバイザリ (ハウツーやベストプラクティス共有) のお問い合わせにつきまして</title>
-    <updated>2026-12-10T06:44:34.869Z</updated>
+    <updated>2026-12-10T06:51:36.670Z</updated>
   </entry>
   <entry>
     <author>
@@ -381,7 +381,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>Azure VM で実行されているゲスト OS のバージョンを一覧表示を行いたいとのお問い合わせをいただくことがございます。<br>実行中の VM の Instance View を取得するコマンドもし]]>
     </summary>
     <title>Azure VM で実行されているゲスト OS のバージョンを一覧表示する</title>
-    <updated>2026-12-10T06:44:35.112Z</updated>
+    <updated>2026-12-10T06:51:36.958Z</updated>
   </entry>
   <entry>
     <author>
@@ -401,6 +401,6 @@
 <p>本ブログでは、Azure Front Door (クラシック) と Azure CDN from Standard (Microsoft CDN クラシック) のマネージド証明書のプロビジョニン]]>
     </summary>
     <title>Azure Front Door (クラシック) と Azure CDN from Standard (Microsoft CDN クラシック) のマネージド証明書のプロビジョニングに関する通知について</title>
-    <updated>2026-12-10T06:44:34.873Z</updated>
+    <updated>2026-12-10T06:51:36.671Z</updated>
   </entry>
 </feed>
