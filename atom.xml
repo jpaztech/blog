@@ -10,7 +10,27 @@
   <rights>All rights reserved 2026, Japan Azure IaaS Core Support Team</rights>
   <subtitle>日本マイクロソフトの Azure IaaS テクニカル サポート チームより、情報をお届けします！</subtitle>
   <title>Japan Azure IaaS Core Support Blog</title>
-  <updated>2026-11-10T00:00:00.000Z</updated>
+  <updated>2026-12-10T06:44:34.947Z</updated>
+  <entry>
+    <author>
+      <name>Japan Azure IaaS Core Support Team</name>
+    </author>
+    <category term="Network" scheme="https://jpaztech.github.io/blog/tags/Network/"/>
+    <category term="VPN Gateway" scheme="https://jpaztech.github.io/blog/tags/VPN-Gateway/"/>
+    <content>
+      <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの髙田です。</p><p>2026 年 6 月に VPN ゲートウェイの P2S VPN をご利用の一部のお客様に対して、ゲートウェイ ルート証明書の移行に関する通知 (Tracking ID: KHZ8-Z5Z) が送付されています。</p><p>本記事では、公開ドキュメントを補足する形で、ゲートウェイ ルート証明書の移行概要や必要な対応に加え、弊社サポート窓口で確認している特殊な環境にあるクライアント端末ごとの対応方法をご案内します。</p><span id="more"></span><hr><h2 id="はじめに"><a href="#はじめに" class="headerlink" title="はじめに"></a>はじめに</h2><h3 id="ゲートウェイ-ルート証明書の移行とは"><a href="#ゲートウェイ-ルート証明書の移行とは" class="headerlink" title="ゲートウェイ ルート証明書の移行とは"></a>ゲートウェイ ルート証明書の移行とは</h3><p>P2S VPN では、クライアント端末が P2S VPN クライアント プロファイルに含まれるルート証明書の情報をもとに、VPN ゲートウェイのサーバー証明書を検証することで、接続先の VPN ゲートウェイの正当性を確認しています。  </p><p>ゲートウェイ ルート証明書の移行とは、これまで一部の VPN ゲートウェイで使用されていた、ルート証明書「DigiCert Global Root CA」(以下、G1) にてチェーンされたサーバー証明書を、新しい世代のルート証明書「DigiCert Global Root G2」(以下、G2) でチェーンしたサーバー証明書へ切り替えるものです。<br>また、サーバー証明書の切り替えに伴い、クライアント端末に適用されている P2S VPN クライアント プロファイルも更新する必要がございます。</p><p>詳細は <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/point-to-site-about-gateway-certificate-migration">ゲートウェイ ルート証明書の移行と P2S VPN プロファイルの更新について - Azure VPN Gateway</a> をご参照ください。</p><p>なお、P2S VPN には役割の異なる 2 種類の「ルート証明書」がありますので、混同しないようご注意ください。<br>今回のゲートウェイ ルート証明書の移行の対象は、(1) のゲートウェイ ルート証明書のみです。</p><table><thead><tr><th></th><th>(1) ゲートウェイ ルート証明書</th><th>(2) クライアント認証用のルート証明書</th></tr></thead><tbody><tr><td>役割</td><td>クライアント端末が VPN ゲートウェイを検証する</td><td>VPN ゲートウェイがクライアントを検証する</td></tr><tr><td>管理</td><td>Microsoft</td><td>お客様 (Azure にアップロードしたもの)</td></tr><tr><td>関係する認証方式</td><td>すべて (証明書 &#x2F; Microsoft Entra ID &#x2F; RADIUS)</td><td>証明書認証のみ</td></tr><tr><td>今回の対応</td><td><strong>必要</strong></td><td><strong>不要</strong></td></tr></tbody></table><hr><h2 id="対応概要"><a href="#対応概要" class="headerlink" title="対応概要"></a>対応概要</h2><p>まずは以下のパターン A、B のどちらに該当するかをご確認いただき、該当する手順に従い <strong>2027 年 1 月 31 日まで</strong> に対応を完了してください。  </p><h4 id="パターン-A-通知を受け取り、既に-P2S-VPN-クライアント-プロファイルの更新を済ませている場合"><a href="#パターン-A-通知を受け取り、既に-P2S-VPN-クライアント-プロファイルの更新を済ませている場合" class="headerlink" title="パターン A: 通知を受け取り、既に P2S VPN クライアント プロファイルの更新を済ませている場合"></a>パターン A: 通知を受け取り、既に P2S VPN クライアント プロファイルの更新を済ませている場合</h4><p>以下、2 点のご確認をお願いいたします。</p><ul><li>クライアント端末：後述する ②.2 に記載しているシナリオに該当するクライアント端末の有無をご確認いただき、ある場合は対処方法に沿って追加のご対応をお願いいたします。</li><li>VPN ゲートウェイ：① の手順にて移行を促すバナーが表示されているかご確認いただき、表示されている場合は、②.3 (VPN ゲートウェイの移行) の実施をお願いいたします。</li></ul><h4 id="パターン-B-特に何も対応していない場合"><a href="#パターン-B-特に何も対応していない場合" class="headerlink" title="パターン B: 特に何も対応していない場合"></a>パターン B: 特に何も対応していない場合</h4><ul><li>① で移行が必要な VPN ゲートウェイかどうかを確認いただき、移行が必要な場合は ② の手順で対応をお願いいたします。</li></ul><h3 id="①-対象の-VPN-ゲートウェイかどうかの確認"><a href="#①-対象の-VPN-ゲートウェイかどうかの確認" class="headerlink" title="① 対象の VPN ゲートウェイかどうかの確認"></a>① 対象の VPN ゲートウェイかどうかの確認</h3><p>Azure Portal 上で対象の VPN ゲートウェイの画面を開き、[設定] &gt; [構成] に「Action required: Migrate your Point-to-Site VPN gateway.」というバナーが表示されているかを確認します。</p><p><img src="/blog/network/vpngw-G2migration/migration-banner.png"></p><h3 id="②-対象の-VPN-ゲートウェイだった場合、以下の手順で対応を進める"><a href="#②-対象の-VPN-ゲートウェイだった場合、以下の手順で対応を進める" class="headerlink" title="② 対象の VPN ゲートウェイだった場合、以下の手順で対応を進める"></a>② 対象の VPN ゲートウェイだった場合、以下の手順で対応を進める</h3><ul><li>②.1 P2S VPN クライアント プロファイルをダウンロード</li><li>②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する</li><li>②.3 VPN ゲートウェイの移行</li></ul><p>※ SSTP をご利用中の場合は、<strong>2027 年 3 月 31 日まで</strong> に IKEv2 または OpenVPN への移行も必要となります。<br>事前にトンネルの種類を変更してから最新の P2S VPN クライアント プロファイルをダウンロードいただくと、ゲートウェイ ルート証明書の移行も含め、クライアント端末への適用が 1 回で完了します。<br>詳細は <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/ikev2-openvpn-from-sstp">SSTP プロトコルの提供終了と接続の移行 - Azure VPN Gateway</a> をご参照ください。</p><hr><h2 id="対応詳細"><a href="#対応詳細" class="headerlink" title="対応詳細"></a>対応詳細</h2><p>① にて対象の VPN ゲートウェイであることを確認したうえで、以下の ②.1 ～ ②.3 の手順で対応をお願いいたします。</p><h3 id="②-1-P2S-VPN-クライアント-プロファイルをダウンロード"><a href="#②-1-P2S-VPN-クライアント-プロファイルをダウンロード" class="headerlink" title="②.1 P2S VPN クライアント プロファイルをダウンロード"></a>②.1 P2S VPN クライアント プロファイルをダウンロード</h3><p>Azure Portal から最新の P2S VPN クライアント プロファイルをダウンロードし、P2S VPN を利用するすべてのクライアント端末に配布してください。</p><h3 id="②-2-ダウンロードした新しいプロファイルをクライアント端末に適用する"><a href="#②-2-ダウンロードした新しいプロファイルをクライアント端末に適用する" class="headerlink" title="②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する"></a>②.2 ダウンロードした新しいプロファイルをクライアント端末に適用する</h3><p>プロファイルは配布しただけでは反映されないため、各クライアント端末で新しいプロファイルを適用してください。<br>②.1、②.2 の手順は、<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/point-to-site-user-vpn-profile-update?tabs=vpn-gateway">VPN クライアント プロファイルを更新する方法 - Azure VPN Gateway</a> をご参照ください。</p><h4 id="環境別の対応"><a href="#環境別の対応" class="headerlink" title="環境別の対応"></a>環境別の対応</h4><p>基本的には、上記の公開ドキュメントにしたがって P2S VPN クライアント プロファイルを更新していただければ問題ございません。<br>ただし、一部の特殊な環境にあるクライアント端末については注意点がございます。<br>現在、弊社サポート窓口で確認している事例をご紹介しますので、該当するクライアント端末がないかご確認いただきますようお願いいたします。</p><h5 id="シナリオ-1-クライアント端末に-G2-がインストールされていない"><a href="#シナリオ-1-クライアント端末に-G2-がインストールされていない" class="headerlink" title="シナリオ 1: クライアント端末に G2 がインストールされていない"></a>シナリオ 1: クライアント端末に G2 がインストールされていない</h5><p>新しいプロファイルをクライアント端末に適用しても、G2 は自動的にはインストールされません。<br>そのため、各クライアント端末に G2 がインストールされているかをご確認ください。</p><p>Windows クライアント端末の場合は、<code>certlm.msc</code> を実行し、[信頼されたルート証明機関] &gt; [証明書] に「DigiCert Global Root G2」が表示されていれば、G2 はインストール済みです。<br>表示されていない場合は、以下の対処方法にしたがって G2 をインストールしてください。</p><p><strong>対処方法：</strong><br>プロファイルの Generic フォルダにある G2 の証明書ファイル (.cer) を、ローカル コンピューターの [信頼されたルート証明機関] にインストールしてください (管理者権限が必要です)。<br>Generic フォルダにない場合は、<a href="https://knowledge.digicert.com/general-information/digicert-trusted-root-authority-certificates">DigiCert 社のサイト</a> から入手できます。</p><h6 id="G2-の情報"><a href="#G2-の情報" class="headerlink" title="G2 の情報"></a>G2 の情報</h6><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>発行先 &#x2F; 発行者</td><td>DigiCert Global Root G2</td></tr><tr><td>拇印 (SHA-1)</td><td><code>DF3C24F9BFD666761B268073FE06D1CC8D4F82A4</code></td></tr><tr><td>有効期間</td><td>2013&#x2F;08&#x2F;01 ～ 2038&#x2F;01&#x2F;15</td></tr></tbody></table><p>証明書を開くと、以下のように表示されます (拇印は [詳細] タブで確認できます)。</p><p><img src="/blog/network/vpngw-G2migration/G2cert.png"></p><h5 id="シナリオ-2-Windows-ネイティブ-クライアントを利用しているが、VpnClientSetupAmd64-exe-の実行ではなく手動で-P2S-VPN-を構成している"><a href="#シナリオ-2-Windows-ネイティブ-クライアントを利用しているが、VpnClientSetupAmd64-exe-の実行ではなく手動で-P2S-VPN-を構成している" class="headerlink" title="シナリオ 2: Windows ネイティブ クライアントを利用しているが、VpnClientSetupAmd64.exe の実行ではなく手動で P2S VPN を構成している"></a>シナリオ 2: Windows ネイティブ クライアントを利用しているが、VpnClientSetupAmd64.exe の実行ではなく手動で P2S VPN を構成している</h5><p>Windows の [設定] &gt; [ネットワークとインターネット] &gt; [VPN] &gt; [VPN を追加] から、手動で VPN 接続を追加している場合が該当します。</p><p><img src="/blog/network/vpngw-G2migration/manual-vpn.png"></p><p><strong>対処方法：</strong><br>手動で構成した VPN 接続の場合も、VpnClientSetupAmd64.exe の実行が必要となります。</p><h5 id="シナリオ-3-Always-On-VPN-を利用している"><a href="#シナリオ-3-Always-On-VPN-を利用している" class="headerlink" title="シナリオ 3: Always On VPN を利用している"></a>シナリオ 3: Always On VPN を利用している</h5><p><strong>対処方法：</strong><br>ダウンロードした新しいプロファイルの VpnSettings.xml をもとに VPNProfile.xml を作成し、構成スクリプトを再実行いただきますようお願いいたします (<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-howto-always-on-user-tunnel">ユーザー トンネル</a> &#x2F; <a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-howto-always-on-device-tunnel">デバイス トンネル</a>)。</p><h5 id="シナリオ-4-一般ユーザー権限で-Windows-ネイティブ-クライアントによる-VPN-接続を行っている"><a href="#シナリオ-4-一般ユーザー権限で-Windows-ネイティブ-クライアントによる-VPN-接続を行っている" class="headerlink" title="シナリオ 4: 一般ユーザー権限で Windows ネイティブ クライアントによる VPN 接続を行っている"></a>シナリオ 4: 一般ユーザー権限で Windows ネイティブ クライアントによる VPN 接続を行っている</h5><p>VpnClientSetupAmd64.exe で作成した VPN 接続は、管理者権限がないと接続できません 。(アクセスが拒否されました、と表示されます)。</p><p><strong>対処方法：</strong><br>VpnClientSetupAmd64.exe の代わりに、プロファイルの WindowsPowershell フォルダにある VpnProfileSetup.ps1 を利用者 (一般ユーザー) の権限で実行してください。<br>その利用者用の VPN プロファイルが作成され、一般ユーザー権限のまま接続できます。</p><h3 id="②-3-VPN-ゲートウェイの移行"><a href="#②-3-VPN-ゲートウェイの移行" class="headerlink" title="②.3 VPN ゲートウェイの移行"></a>②.3 VPN ゲートウェイの移行</h3><p>②.1、②.2 の対応がすべてのクライアント端末で完了したら、VPN ゲートウェイを移行します。<br>移行は、Azure Portal で対象の VPN ゲートウェイを開き、[設定] &gt; [構成] の [ポイント対サイト プロファイルの移行] タブから行います。<br>手順の詳細は、<a href="https://learn.microsoft.com/ja-jp/azure/vpn-gateway/how-to-migrate-gateway-root-certificate">P2Sゲートウェイ用のゲートウェイルート証明書の移行方法 - Azure VPN Gateway</a> をご参照ください。</p><p><img src="/blog/network/vpngw-G2migration/portal-migration.png"></p><hr><h2 id="移行に関するよくあるご質問"><a href="#移行に関するよくあるご質問" class="headerlink" title="移行に関するよくあるご質問"></a>移行に関するよくあるご質問</h2><h3 id="Q1-2027-年-1-月-31-日までに移行しなかった場合は、どうなりますか？"><a href="#Q1-2027-年-1-月-31-日までに移行しなかった場合は、どうなりますか？" class="headerlink" title="Q1. 2027 年 1 月 31 日までに移行しなかった場合は、どうなりますか？"></a>Q1. 2027 年 1 月 31 日までに移行しなかった場合は、どうなりますか？</h3><p><strong>A.</strong> 2027 年 2 月以降に、Microsoft がバックエンドで移行を実施する予定です。<br>この場合は移行のタイミングを選べず、その時点で新しいプロファイルが適用されていない端末からは接続ができなくなります。</p><h3 id="Q2-移行の操作-Prepare-Migrate-Commit-によって、既存の-P2S-接続や-S2S-接続に影響はありますか？"><a href="#Q2-移行の操作-Prepare-Migrate-Commit-によって、既存の-P2S-接続や-S2S-接続に影響はありますか？" class="headerlink" title="Q2. 移行の操作 ([Prepare] &#x2F; [Migrate] &#x2F; [Commit]) によって、既存の P2S 接続や S2S 接続に影響はありますか？"></a>Q2. 移行の操作 ([Prepare] &#x2F; [Migrate] &#x2F; [Commit]) によって、既存の P2S 接続や S2S 接続に影響はありますか？</h3><p><strong>A.</strong> 移行の操作により、既存の P2S 接続や S2S 接続に一時的な影響が発生することが想定されます。<br>メンテナンス時間を設けたうえで、移行を実施いただくことを推奨します。<br>なお、新しいプロファイルが適用されていない端末は、[Migrate] の実行後に接続ができなくなる可能性があります。</p><h3 id="Q3-移行を促すバナーが表示されていますが、-Prepare-を選択すると「Gateway-is-not-currently-supported-for-migration」と表示されます。どうすればよいですか？"><a href="#Q3-移行を促すバナーが表示されていますが、-Prepare-を選択すると「Gateway-is-not-currently-supported-for-migration」と表示されます。どうすればよいですか？" class="headerlink" title="Q3. 移行を促すバナーが表示されていますが、[Prepare] を選択すると「Gateway is not currently supported for migration」と表示されます。どうすればよいですか？"></a>Q3. 移行を促すバナーが表示されていますが、[Prepare] を選択すると「Gateway is not currently supported for migration」と表示されます。どうすればよいですか？</h3><p><strong>A.</strong> 2026 年 12 月時点で、一部の VPN ゲートウェイは Azure Portal からの移行の対象外となっています。<br>公開ドキュメントの FAQ のとおり、このメッセージが表示された場合は、移行を進めずにそのままお待ちください。</p><h3 id="Q4-新しいプロファイルを適用する際に、既存の-VPN-プロファイルを削除する必要はありますか？"><a href="#Q4-新しいプロファイルを適用する際に、既存の-VPN-プロファイルを削除する必要はありますか？" class="headerlink" title="Q4. 新しいプロファイルを適用する際に、既存の VPN プロファイルを削除する必要はありますか？"></a>Q4. 新しいプロファイルを適用する際に、既存の VPN プロファイルを削除する必要はありますか？</h3><p><strong>A.</strong> いいえ、既存の VPN プロファイルを削除する必要はございません。<br>新しいプロファイルの VpnClientSetupAmd64.exe を実行するか、XML ファイルをインポートしていただければ問題ございません。</p><hr><p>本記事が皆様のお役に立てれば幸いです。</p><p>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</p>]]>
+    </content>
+    <id>https://jpaztech.github.io/blog/network/vpngw-G2migration/</id>
+    <link href="https://jpaztech.github.io/blog/network/vpngw-G2migration/"/>
+    <published>2026-12-10T08:00:00.000Z</published>
+    <summary>
+      <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの髙田です。</p>
+<p>2026 年 6 月に VPN ゲートウェイの P2S VPN をご利用の一部のお客様に対して、ゲートウェイ ルート証明書の移行に関する通知 (Tracking ID: KHZ8-Z5Z) が送付されています。</p>
+<p>本記事では、公開ドキュメントを補足する形で、ゲートウェイ ルート証明書の移行概要や必要な対応に加え、弊社サポート窓口で確認している特殊な環境にあるクライアント端末ごとの対応方法をご案内します。</p>]]>
+    </summary>
+    <title>P2S VPN ゲートウェイ ルート証明書の移行について</title>
+    <updated>2026-12-10T06:44:34.947Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Japan Azure IaaS Core Support Team</name>
@@ -68,7 +88,7 @@
       <![CDATA[<div class="alert is-info"><p class="alert-title">Note</p><p>Application Gateway v1 は 2026 年 4 月 28 日をもって廃止となりました。</p><p>このため本記事では Applicati]]>
     </summary>
     <title>Application Gateway 設定変更の影響</title>
-    <updated>2026-12-10T00:17:36.408Z</updated>
+    <updated>2026-12-10T06:44:34.876Z</updated>
   </entry>
   <entry>
     <author>
@@ -108,7 +128,7 @@
 <p>本記事では、通知内容の日本語抄訳に加え、対応が必要なお客様の条件や具体的な手順をわかりやすく整理してご案内いたします。</p>]]>
     </summary>
     <title>Tracking ID_5RWW-K4G の通知に関するアナウンスの補足</title>
-    <updated>2026-12-10T00:17:36.455Z</updated>
+    <updated>2026-12-10T06:44:34.935Z</updated>
   </entry>
   <entry>
     <author>
@@ -128,7 +148,7 @@
 <p><a h]]>
     </summary>
     <title>Active / Active で構成された VPN Gateway における Basic SKU の Public IP アドレスのマイグレーションについて</title>
-    <updated>2026-12-10T00:17:36.470Z</updated>
+    <updated>2026-12-10T06:44:34.947Z</updated>
   </entry>
   <entry>
     <author>
@@ -147,7 +167,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの箕輪です。<br>プライベート DNS ゾーンは、仮想ネットワーク上で任意のゾーン名やプライベート エンドポイントで利用する privatelink サブドメインの名前解決を提供する DNS サービスで、仮想ネットワーク上に展開されたリソースの名前解決に影響を与えます。<br>その中で、内部 Azure API Management を利用しているシナリオで、プライベート DNS ゾーンの構成によって Azure サービスへの名前解決が意図せず失敗し接続ができない事象が発生し得ます。このブログでは、要因と考えられる対応策についてご紹介します。</p>]]>
     </summary>
     <title>プライベート DNS ゾーンと内部 Azure API Management を組み合わせる時のベストプラクティス</title>
-    <updated>2026-12-10T00:17:36.460Z</updated>
+    <updated>2026-12-10T06:44:34.940Z</updated>
   </entry>
   <entry>
     <author>
@@ -190,7 +210,7 @@
 <p>Azure ロードバランサー利用時に想定した動作ができないといった時に制]]>
     </summary>
     <title>Azure ロードバランサー利用時の注意点</title>
-    <updated>2026-12-10T00:17:36.308Z</updated>
+    <updated>2026-12-10T06:44:34.793Z</updated>
   </entry>
   <entry>
     <author>
@@ -208,7 +228,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームです。<BR><br>この記事では、Azure VPN Gateway において Basic SKU の Public IP アドレスを使用している場合の標準的なマイグレーション手順と作業時の注意点をご紹介します。<BR><br>また、この記事でご紹介する内容は動画でもご紹介しております。<BR><br>動画では Azure Portal を使用して実際に移行する手順をご確認いただけますので、こちらも併せてご活用ください。<BR></p>]]>
     </summary>
     <title>Basic SKU の Public IP アドレスを使用している Azure VPN Gateway のマイグレーションについて（Basic SKU VPN Gatewayは除く）</title>
-    <updated>2026-12-10T00:17:36.475Z</updated>
+    <updated>2026-12-10T06:44:34.950Z</updated>
   </entry>
   <entry>
     <author>
@@ -226,7 +246,7 @@
       <![CDATA[<div class="alert is-info"><p class="alert-title">Note</p><p>2026 年 3 月現在、本記事で解説している方法は EnableApplicationGatewayNetworkIsolation 機能が有効化された A]]>
     </summary>
     <title>Application Gateway でサブネットを変更する方法</title>
-    <updated>2026-12-10T00:17:36.419Z</updated>
+    <updated>2026-12-10T06:44:34.886Z</updated>
   </entry>
   <entry>
     <author>
@@ -245,7 +265,7 @@
 <p>本記事では、Application Gateway V1 SKU から V2 SKU への移行に関するよくあるお問い合わせについてご紹介します。</p>]]>
     </summary>
     <title>Application Gateway V1 SKU から V2 SKU への移行に関するよくあるお問い合わせ</title>
-    <updated>2026-12-10T00:17:36.413Z</updated>
+    <updated>2026-12-10T06:44:34.879Z</updated>
   </entry>
   <entry>
     <author>
@@ -262,7 +282,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>2028 年に幾つかの古い VM サイズ（D, Ds, Dv2, Dsv2, Ls および F, Fs, Fsv2, Lsv2, G, Gs, Av2, Amv2, B シリーズ）のリタイアが予定されて]]>
     </summary>
     <title>2028 年にリタイア予定の Azure VM サイズについて（D, Ds, Dv2, Dsv2, Ls および F, Fs, Fsv2, Lsv2, G, Gs, Av2, Amv2, B シリーズ）</title>
-    <updated>2026-12-10T00:17:36.599Z</updated>
+    <updated>2026-12-10T06:44:35.041Z</updated>
   </entry>
   <entry>
     <author>
@@ -284,7 +304,7 @@
 <]]>
     </summary>
     <title>NVMe ディスクコントローラー必須の Azure VM サイズについて（Dsv5 から Dsv6 サイズへの変更など）</title>
-    <updated>2026-12-10T00:17:36.795Z</updated>
+    <updated>2026-12-10T06:44:35.185Z</updated>
   </entry>
   <entry>
     <author>
@@ -301,7 +321,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>一部のお客様に <strong>TRACKING ID : J_Z9-7QZ</strong> として「Action required: Update certificates for Azure In]]>
     </summary>
     <title>Action required：Update certificates for Azure Instance Metadata Service の通知の補足</title>
-    <updated>2026-12-10T00:17:36.774Z</updated>
+    <updated>2026-12-10T06:44:35.169Z</updated>
   </entry>
   <entry>
     <author>
@@ -323,7 +343,7 @@
 <p>今回は日本時間 2025 年 10月 17 日に GA (General Availability) されたプレスケーリング機能 (事前スケーリング機能) について紹介します。</p>]]>
     </summary>
     <title>Azure Firewall のプレスケーリング機能 (事前スケーリング機能) について</title>
-    <updated>2026-12-10T00:17:36.442Z</updated>
+    <updated>2026-12-10T06:44:34.924Z</updated>
   </entry>
   <entry>
     <author>
@@ -341,7 +361,7 @@
 <p>本記事では、Microsoft Azure サポートにおける、アドバイザリ区分のお問い合わせにおける対応範囲とベストプラクティスについてご説明します。</p>]]>
     </summary>
     <title>Azure サポートにおけるアドバイザリ (ハウツーやベストプラクティス共有) のお問い合わせにつきまして</title>
-    <updated>2026-12-10T00:17:36.403Z</updated>
+    <updated>2026-12-10T06:44:34.869Z</updated>
   </entry>
   <entry>
     <author>
@@ -361,7 +381,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>Azure VM で実行されているゲスト OS のバージョンを一覧表示を行いたいとのお問い合わせをいただくことがございます。<br>実行中の VM の Instance View を取得するコマンドもし]]>
     </summary>
     <title>Azure VM で実行されているゲスト OS のバージョンを一覧表示する</title>
-    <updated>2026-12-10T00:17:36.696Z</updated>
+    <updated>2026-12-10T06:44:35.112Z</updated>
   </entry>
   <entry>
     <author>
@@ -381,29 +401,6 @@
 <p>本ブログでは、Azure Front Door (クラシック) と Azure CDN from Standard (Microsoft CDN クラシック) のマネージド証明書のプロビジョニン]]>
     </summary>
     <title>Azure Front Door (クラシック) と Azure CDN from Standard (Microsoft CDN クラシック) のマネージド証明書のプロビジョニングに関する通知について</title>
-    <updated>2026-12-10T00:17:36.405Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Japan Azure IaaS Core Support Team</name>
-    </author>
-    <category term="VM" scheme="https://jpaztech.github.io/blog/tags/VM/"/>
-    <category term="RHEL" scheme="https://jpaztech.github.io/blog/tags/RHEL/"/>
-    <category term="Linux" scheme="https://jpaztech.github.io/blog/tags/Linux/"/>
-    <category term="RHUI" scheme="https://jpaztech.github.io/blog/tags/RHUI/"/>
-    <category term="AHB" scheme="https://jpaztech.github.io/blog/tags/AHB/"/>
-    <category term="EUS" scheme="https://jpaztech.github.io/blog/tags/EUS/"/>
-    <content>
-      <![CDATA[<p>Azure サポートの高橋です。今回は RHEL (Red Hat Enterprise Linux) VM をご利用いただいているお客様よりお問い合わせをいただく Azure ハイブリッド特典 (AHB) についてご紹介していきたいと思います。</p><p>Azure Hybrid Benefit (AHB) を利用することで、Azure 上の Red Hat Enterprise Linux (RHEL) VM のソフトウェア サブスクリプション モデルを簡単に切り替えることができます。<br>この記事では、AHB に関する概要、各種ライセンスタイプの違い、BYOS (サブスクリプション持ち込み) と PAYG (従量課金制) の切り替え手順、切り替え後の確認方法について詳しく解説します。</p><span id="more"></span><hr><h2 id="AHB-の概要解説"><a href="#AHB-の概要解説" class="headerlink" title="AHB の概要解説"></a>AHB の概要解説</h2><p>Azure Hybrid Benefit (AHB) は、(RHEL) VM のソフトウェア サブスクリプション モデルを切り替えるために利用するものです。<br>PAYG (従量課金モデル) と BYOS (サブスクリプション持ち込み) をそれぞれ切り替えることができます。<br>VM を再デプロイすることなく、ダウンタイムのリスクなしでサブスクリプション モデルを変更することが可能となります。<br>具体的なイメージについては、こちらの公開ドキュメントをご確認ください。</p><blockquote><p>□ 参考 : Linux VM の Azure ハイブリッド特典を調べる<br><a href="https://learn.microsoft.com/ja-jp/azure/virtual-machines/linux/azure-hybrid-benefit-linux?tabs=ahbRhelPayg,ahbNewPortal,ahbExistingPortal,licenseazcli,rhelAzcliByosConv,rhelazclipaygconv,rhelpaygconversion,rhelcompliance#payg-vs-byos">https://learn.microsoft.com/ja-jp/azure/virtual-machines/linux/azure-hybrid-benefit-linux?tabs=ahbRhelPayg%2CahbNewPortal%2CahbExistingPortal%2Clicenseazcli%2CrhelAzcliByosConv%2Crhelazclipaygconv%2Crhelpaygconversion%2Crhelcompliance#payg-vs-byos</a></p></blockquote><hr><h2 id="ライセンスタイプの違い"><a href="#ライセンスタイプの違い" class="headerlink" title="ライセンスタイプの違い"></a>ライセンスタイプの違い</h2><p>BYOS モデルから PAYG モデルに変換する場合に使用可能な RHEL のライセンスタイプは、以下の表の通りとなります。<br>後述する拡張機能により、選択したライセンスタイプに応じて RHUI リポジトリを利用するよう自動的に構成が行われます。</p><table><thead><tr><th>ライセンスの種類</th><th>ソフトウェア更新プログラム</th></tr></thead><tbody><tr><td>RHEL_BASE</td><td>Red Hat 標準&#x2F;ベース リポジトリを VM にインストールします</td></tr><tr><td>RHEL_EUS</td><td>Red Hat Extended Update Support (EUS) リポジトリを VM にインストールします</td></tr><tr><td>RHEL_SAPAPPS</td><td>RHEL for SAP Business Apps リポジトリを VM にインストールします</td></tr><tr><td>RHEL_SAPHA</td><td>高可用性 (HA) リポジトリを使用して RHEL for SAP を VM にインストールします</td></tr><tr><td>RHEL_BASESAPAPPS</td><td>RHEL 標準&#x2F;ベース SAP Business Apps リポジトリを VM にインストールします</td></tr><tr><td>RHEL_BASESAPHA</td><td>HA 対応の標準&#x2F;ベース RHEL for SAP リポジトリを VM にインストールします</td></tr></tbody></table><p>一般的な RHEL VM では、RHEL_BASE と RHEL_EUS の2種類があります。<br>これらのライセンスタイプの違いは、接続されるリポジトリサーバーが異なります。<br>RHEL_BASEでは、ベースリポジトリ (非 EUS リポジトリ) へ接続されることとなります。<br>以下の例では、BYOS の RHEL 8.8 の VM で、RHEL_BASE にライセンスタイプを切り替えた際の接続されているリポジトリを確認しています。<br><img src="/blog/vm/ahb-rhel/01.png"></p><p>RHEL_EUS では、EUS リポジトリに接続され、マイナーバージョンが固定化されます。<br>先ほどと同様に、RHEL_EUS にライセンスタイプを切り替えたと際に接続されているリポジトリを確認してみると、EUS リポジトリに接続されており、マイナーバージョンが固定されていることが確認できます。(以下の例では RHEL 8.8 に固定化)<br><img src="/blog/vm/ahb-rhel/02.png"></p><p>非 EUS リポジトリと EUS リポジトリの違いについては、以下のブログで詳細にご紹介しているのでご確認ください。</p><blockquote><p>□ 参考 : Azure RHEL VM の 非 EUS&#x2F; EUS リポジトリについて<br><a href="https://jpaztech.github.io/blog/vm/rhui-eus/">https://jpaztech.github.io/blog/vm/rhui-eus/</a></p></blockquote><p>PAYG モデルから BYOS モデル変換する場合、ライセンスタイプは RHEL_BYOS を利用することとなります。<br>リポジトリの構成変更に関してはお客様にて実施いただく必要がございます。</p><div class="alert is-success"><p class="alert-title">ヒント</p><p></p><h2 id="ライセンスタイプ-Null-None-について"><a href="#ライセンスタイプ-Null-None-について" class="headerlink" title="ライセンスタイプ Null &#x2F; None について"></a>ライセンスタイプ Null &#x2F; None について</h2><p>ライセンスタイプ Null &#x2F; None は、VM を作成した時点でのサブスクリプションモデルとなります。</p><p>Azure Marketplace から提供されている RHEL イメージは PAYG となり、持ち込みイメージを利用いただいている場合は BYOS となります。</p><p>Azure ハイブリッド特典を一度も有効化していない場合は、どちらのサブスクリプションモデルでもライセンスタイプは Null として表示されます。</p><p>一度、Azure ハイブリッド特典を有効化し、サブスクリプションモデルを切り替えた後に、再度サブスクリプションモデルを戻した場合には、None として表示されます。</p><p>つまり、ライセンスタイプ Null &#x2F; None は PAYG と BYOS どちらの場合でも表示されますので、Null &#x2F; None の場合は VM 作成時点でのサブスクリプションモデルが適用されることとなります。</p></div><hr><h2 id="BYOS-から-PAYG-への切り替え手順"><a href="#BYOS-から-PAYG-への切り替え手順" class="headerlink" title="BYOS から PAYG への切り替え手順"></a>BYOS から PAYG への切り替え手順</h2><p>それでは、AHB を有効にしてライセンスタイプを切り替える手順についてご紹介いたします。<br>まずは、BYOS から PAYG に切り替える手順についてご紹介いたします。<br>現時点では、Azure portal から BYOS から PAYG に切り替える方法はございません。<br>また、拡張機能のインストールが必要になるため、VM 起動中に実施いただく必要があります。<br>以下の Azure CLI のコマンドにて、AHB の拡張機能のインストールをします。<br>&lt;リソース グループ名&gt;や&lt;VM 名&gt;についてはご自身の環境のものに置き換えください。 </p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">az vm extension <span class="built_in">set</span> -n AHBForRHEL --publisher Microsoft.Azure.AzureHybridBenefit --vm-name &lt;VM 名&gt; --resource-group &lt;リソースグループ名&gt;</span><br></pre></td></tr></table></figure><div class="alert is-warning"><p class="alert-title">警告</p><p></p><h2 id="AHBForRHEL-拡張機能のリポジトリ登録エラーについて"><a href="#AHBForRHEL-拡張機能のリポジトリ登録エラーについて" class="headerlink" title="AHBForRHEL 拡張機能のリポジトリ登録エラーについて"></a>AHBForRHEL 拡張機能のリポジトリ登録エラーについて</h2><p>AHBForRHEL を利用するにあたってahb-service がエラーを出力する旨のお問い合わせがしばしばございます。</p><p>下記のエンドポイントへの通信が遮断されている場合にはエラーが発生することを確認しておりますので、Firewall 等で通信制御を行っている場合は通信許可をいただくことで解消するかご確認ください。</p><p>・拡張機能の構成ファイルの取得</p><p>ahbsa.blob.core.windows.net</p><p>・RHUI構成ファイルの取得</p><p>rhelimage.blob.core.windows.net</p><p>また、RHUI リポジトリへのアクセスができない場合にもエラーが発生いたします。</p><p>RHUI で利用される可能性のある IP アドレスが公開されておりますので、こちらのIP へ接続できることを事前にご確認ください。</p><p>□ 参考 : Azure のオンデマンド Red Hat Enterprise Linux VM 用 Red Hat Update Infrastructure</p><p><a href="https://learn.microsoft.com/ja-jp/azure/virtual-machines/workloads/redhat/redhat-rhui?tabs=rhel8">https://learn.microsoft.com/ja-jp/azure/virtual-machines/workloads/redhat/redhat-rhui?tabs=rhel8</a></p></div><p>拡張機能のインストールが完了したら、以下のコマンドで必要とするライセンスタイプに変更します。<br>以下の例では RHEL_BASE へ変更いたします。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">az vm update -g &lt;リソースグループ名&gt; -n &lt;VM 名&gt; --license-type RHEL_BASE</span><br></pre></td></tr></table></figure><p>“AHB for RHEL” 機能フラグが有効になっているかどうかを確認します。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">az feature list --namespace Microsoft.Compute | grep <span class="string">&quot;AHBEnabledForRHEL&quot;</span> -A 3  </span><br><span class="line">出力結果例</span><br><span class="line">    <span class="string">&quot;id&quot;</span>: <span class="string">&quot;/subscriptions/&lt;subscription ID&gt;/providers/Microsoft.Features/providers/microsoft.compute/features/AHBEnabledForRHEL&quot;</span>,</span><br><span class="line">    <span class="string">&quot;name&quot;</span>: <span class="string">&quot;microsoft.compute/AHBEnabledForRHEL&quot;</span>,</span><br><span class="line">    <span class="string">&quot;properties&quot;</span>: &#123;</span><br><span class="line">      <span class="string">&quot;state&quot;</span>: <span class="string">&quot;Registered&quot;</span></span><br><span class="line">    &#125;,</span><br></pre></td></tr></table></figure><p>一度 PAYG に変更したものを再度 BYOS にする際には、ライセンスタイプを None にして切り替える必要があります。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">az vm update -g &lt;リソースグループ名&gt; -n &lt;VM 名&gt; --license-type NONE</span><br></pre></td></tr></table></figure><p>こちらの公開ドキュメントにも手順が記載されておりますのでご確認ください。</p><blockquote><p>□ 参考 : BYOS を PAYG に転換する<br><a href="https://learn.microsoft.com/ja-jp/azure/virtual-machines/linux/azure-hybrid-benefit-linux?tabs=ahbRhelPayg,ahbNewPortal,ahbExistingPortal,licenseazcli,rhelAzcliByosConv,rhelazclipaygconv,rhelpaygconversion,rhelcompliance#convert-byos-to-payg">https://learn.microsoft.com/ja-jp/azure/virtual-machines/linux/azure-hybrid-benefit-linux?tabs=ahbRhelPayg%2CahbNewPortal%2CahbExistingPortal%2Clicenseazcli%2CrhelAzcliByosConv%2Crhelazclipaygconv%2Crhelpaygconversion%2Crhelcompliance#convert-byos-to-payg</a></p></blockquote><h2 id="PAYG-から-BYOS-への切り替え手順"><a href="#PAYG-から-BYOS-への切り替え手順" class="headerlink" title="PAYG から BYOS への切り替え手順"></a>PAYG から BYOS への切り替え手順</h2><p>PAYG から BYOS に切り替える手順は<br>Azure portal から対象の VM を選択し、設定ブレード内の “オペレーティングシステム” 内にある、ライセンスの項目から変更することができます。<br>この操作は、VM が停止している状態でも起動している状態でも実施することができます。<br>また、VM の動作に影響は発生いたしません。<br>BYOS に切り替える際は、以下の画面のように、”はい” を選択し、<br>“私は、この VM にアタッチする適切な Red Hat Enterprise Linux サブスクリプションを所有しています。” にチェックを入れ適用をしてください。</p><p><img src="/blog/vm/ahb-rhel/03.png"></p><p>もしも、一度 BYOS に変更した後に、再度 PAYG に戻す場合には、<br>“いいえ” を選択して、適用をすることで PAYG に戻ります。</p><p>Azure CLI からは以下のコマンドで切り替えることができます。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">az vm update -g &lt;リソースグループ名&gt; -n &lt;VM 名&gt; --license-type RHEL_BYOS</span><br></pre></td></tr></table></figure><p>BYOS に切り替えたら必要に応じて subscription-manager で登録作業を実施ください。</p><blockquote><p>□ 参考 : Using Red Hat Enterprise Linux subscriptions with Microsoft Azure Hybrid Benefit<br><a href="https://access.redhat.com/articles/5419341">https://access.redhat.com/articles/5419341</a></p></blockquote><p>一度 BYOS にしたものを PAYG にする際には、ライセンスタイプを None にして切り替える必要があります。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">az vm update -g &lt;リソースグループ名&gt; -n &lt;VM 名&gt; --license-type NONE</span><br></pre></td></tr></table></figure><p>こちらの公開ドキュメントにも手順が記載されておりますのでご確認ください。</p><blockquote><p>□ 参考 : Azure ハイブリッド特典を有効にする | 既存の VM<br><a href="https://learn.microsoft.com/ja-jp/azure/virtual-machines/linux/azure-hybrid-benefit-linux?tabs=ahbRhelPayg,ahbNewPortal,ahbExistingPortal,licenseazcli,rhelAzcliByosConv,rhelazclipaygconv,rhelpaygconversion,rhelcompliance#existing-vm">https://learn.microsoft.com/ja-jp/azure/virtual-machines/linux/azure-hybrid-benefit-linux?tabs=ahbRhelPayg%2CahbNewPortal%2CahbExistingPortal%2Clicenseazcli%2CrhelAzcliByosConv%2Crhelazclipaygconv%2Crhelpaygconversion%2Crhelcompliance#existing-vm</a></p></blockquote><div class="alert is-important"><p class="alert-title">重要</p><p>AHB を有効化して、BYOS に変換する際には、事前に Red Hat Cloud Access に登録する必要があります。</p><p>Red Hat Cloud Access への登録がされていない場合、ライセンスを変更しようとすると以下のような画面で表示され、選択ができません。</p><p><img src="/blog/vm/ahb-rhel/04.png"></p><p>なお、Red Hat Cloud Access サブスクリプションの登録が、Red Hat から Azure に反映されるまでに時間がかかる場合があります。</p><p>Red Hat Cloud Access の登録方法については、Red Hat 社のドキュメントを確認してください。</p><p>□ 参考 : Using Red Hat Enterprise Linux subscriptions with Microsoft Azure Hybrid Benefit</p><p><a href="https://access.redhat.com/articles/5419341">https://access.redhat.com/articles/5419341</a></p></div><hr><h2 id="切り替え後の確認方法"><a href="#切り替え後の確認方法" class="headerlink" title="切り替え後の確認方法"></a>切り替え後の確認方法</h2><p>ライセンスタイプが正しく切り替わったかについては、以下の点を確認してください。</p><p>・ライセンスタイプの確認<br>Azure CLI のコマンドで、ライセンスタイプを確認することができます。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">az vm get-instance-view -g &lt;リソースグループ名&gt; -n &lt;VM 名&gt; --query licenseType</span><br><span class="line"><span class="string">&quot;RHEL_BASE&quot;</span></span><br></pre></td></tr></table></figure><p>また、ゲスト OS 内からは、以下のコマンドで確認することができます。(BYOS から PAYG に変更したとき)</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">SUCCESS. Current LicenseType Configuration: RHEL_BASE</span><br></pre></td></tr></table></figure><p>・リポジトリの設定状況<br>dnf コマンドにて、リポジトリの接続状況確認できます。(以下は Base リポジトリに接続されたとき)<br><img src="/blog/vm/ahb-rhel/05.png"></p><p>・拡張機能のプロビジョニング状態 (BYOS から PAYG に変換したときのみ)<br>Azure portal からは、対象の VM のページから拡張機能がインストールされているか確認することができます。<br><img src="/blog/vm/ahb-rhel/06.png"></p><p>Azure CLI での確認</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">az vm get-instance-view -g &lt;リソースグループ名&gt; -n &lt;VM 名&gt; --query instanceView.extensions</span><br><span class="line">[</span><br><span class="line">  &#123;</span><br><span class="line">    <span class="string">&quot;name&quot;</span>: <span class="string">&quot;AHBForRHEL&quot;</span>,</span><br><span class="line">    <span class="string">&quot;statuses&quot;</span>: [</span><br><span class="line">      &#123;</span><br><span class="line">        <span class="string">&quot;code&quot;</span>: <span class="string">&quot;ProvisioningState/succeeded&quot;</span>,</span><br><span class="line">        <span class="string">&quot;displayStatus&quot;</span>: <span class="string">&quot;Provisioning succeeded&quot;</span>,</span><br><span class="line">        <span class="string">&quot;level&quot;</span>: <span class="string">&quot;Info&quot;</span>,</span><br><span class="line">        <span class="string">&quot;message&quot;</span>: <span class="string">&quot;Plugin enabled&quot;</span>,</span><br><span class="line">        <span class="string">&quot;time&quot;</span>: null</span><br><span class="line">      &#125;</span><br><span class="line">    ],</span><br><span class="line">    <span class="string">&quot;substatuses&quot;</span>: null,</span><br><span class="line">    <span class="string">&quot;type&quot;</span>: <span class="string">&quot;Microsoft.Azure.AzureHybridBenefit.AHBForRHEL&quot;</span>,</span><br><span class="line">    <span class="string">&quot;typeHandlerVersion&quot;</span>: <span class="string">&quot;1.0.4&quot;</span></span><br><span class="line">  &#125;,</span><br></pre></td></tr></table></figure><p>VM の一覧から、フィルタに OS licensing benefit を追加することで、ハイブリッド特典が有効な VM の一覧を確認することができます。<br><img src="/blog/vm/ahb-rhel/07.png"></p><hr><h2 id="お問い合わせ先について"><a href="#お問い合わせ先について" class="headerlink" title="お問い合わせ先について"></a>お問い合わせ先について</h2><p>PAYG &#x2F; BYOS に関わらず、Azure プラットフォーム上で起きた Azure 基盤側の問題切り分け調査については、Azure サポートで対応をいたします。<br>PAYG をご利用の環境では、OS 観点に関しましては、<br>以下の Red Hat 社のドキュメントに記載通り、L1 (事例調査) および L2 サポート (検証を含む調査) を Azure サポートから提供する形となります。<br>Azure の Linux サポートは break &amp; fix (障害からの復旧) が基本となります。</p><blockquote><p>□ 参考: Microsoft Azure の問題で Red Hat のサポートを受ける方法<br><a href="https://access.redhat.com/ja/articles/3040851">https://access.redhat.com/ja/articles/3040851</a></p></blockquote><p>BYOS をご利用の環境では、OS 観点に関しましては、Red Hat 社へお問い合わせをください。</p><p>本稿が皆様のお役に立てれば幸いです。</p>]]>
-    </content>
-    <id>https://jpaztech.github.io/blog/vm/ahb-rhel/</id>
-    <link href="https://jpaztech.github.io/blog/vm/ahb-rhel/"/>
-    <published>2025-06-23T00:00:00.000Z</published>
-    <summary>
-      <![CDATA[<p>Azure サポートの高橋です。今回は RHEL (Red Hat Enterprise Linux) VM をご利用いただいているお客様よりお問い合わせをいただく Azure ハイブリッド特典 (AHB) についてご紹介していきたいと思います。</p>
-<p>Azure Hybrid Benefit (AHB) を利用することで、Azure 上の Red Hat Enterprise Linux (RHEL) VM のソフトウェア サブスクリプション モデルを簡単に切り替えることができます。<br>この記事では、AHB に関する概要、各種ライセンスタイプの違い、BYOS (サブスクリプション持ち込み) と PAYG (従量課金制) の切り替え手順、切り替え後の確認方法について詳しく解説します。</p>]]>
-    </summary>
-    <title>Azure Hybrid Benefit (AHB) for RHEL VM に関する解説</title>
-    <updated>2026-12-10T00:17:36.606Z</updated>
+    <updated>2026-12-10T06:44:34.873Z</updated>
   </entry>
 </feed>
