@@ -258,6 +258,10 @@ OOMKillはLinux Kernelのメモリ関連機能である[memcg](https://www.kerne
 Dec 16 09:37:31 aks-nodepool1-32235639-vmss000002 kernel: [376723.579928] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=d9a4f01c5cfe15ee88972f51557b3395ea6f8d0f31a93d7ef19c64459085a156,mems_allowed=0,oom_memcg=/kubepods,task_memcg=/kubepods/besteffort/pod325d3265-721f-4032-a97b-b3caa6e51859/d9a4f01c5cfe15ee88972f51557b3395ea6f8d0f31a93d7ef19c64459085a156,task=stress,pid=2268420,uid=0
 ```
 
+> [!NOTE]
+> 2026年現在、LinuxおよびKubernetesの進化に伴い、[cgroups v2](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html)が利用される等の[変更](https://kubernetes.io/docs/concepts/architecture/cgroups/)が加えられています。
+> これに伴い、メッセージ中の'/kubepods'が'/kubepods.slice'になる等の変更がありますが、基本的な考え方に変わりはありません。
+
 この他、メッセージにはOOMKillが発生したときのメモリ使用状況等も含まれており、これがメモリ使用内訳の調査等にも役に立つことがあります。
 カーネルメッセージは、ノードの`/var/log/syslog`等に記録されるため、 [ノードにログイン](https://learn.microsoft.com/ja-jp/azure/aks/node-access)した後に `/host/var/log/syslog`等を参照することで確認できます。
 
