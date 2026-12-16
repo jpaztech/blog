@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, Japan Azure IaaS Core Support Team</rights>
   <subtitle>日本マイクロソフトの Azure IaaS テクニカル サポート チームより、情報をお届けします！</subtitle>
   <title>Japan Azure IaaS Core Support Blog</title>
-  <updated>2026-12-15T04:30:24.257Z</updated>
+  <updated>2026-12-16T01:18:50.390Z</updated>
   <entry>
     <author>
       <name>Japan Azure IaaS Core Support Team</name>
@@ -29,7 +29,7 @@
 <p>本記事では、公開ドキュメントを補足する形で、ゲートウェイ ルート証明書の移行概要や必要な対応に加え、弊社サポート窓口で確認している特殊な環境にあるクライアント端末ごとの対応方法をご案内します。</p>]]>
     </summary>
     <title>P2S VPN ゲートウェイ ルート証明書の移行について</title>
-    <updated>2026-12-15T04:30:24.257Z</updated>
+    <updated>2026-12-16T01:18:50.390Z</updated>
   </entry>
   <entry>
     <author>
@@ -88,7 +88,7 @@
       <![CDATA[<div class="alert is-info"><p class="alert-title">Note</p><p>Application Gateway v1 は 2026 年 4 月 28 日をもって廃止となりました。</p><p>このため本記事では Applicati]]>
     </summary>
     <title>Application Gateway 設定変更の影響</title>
-    <updated>2026-12-15T04:30:24.195Z</updated>
+    <updated>2026-12-16T01:18:50.329Z</updated>
   </entry>
   <entry>
     <author>
@@ -128,7 +128,7 @@
 <p>本記事では、通知内容の日本語抄訳に加え、対応が必要なお客様の条件や具体的な手順をわかりやすく整理してご案内いたします。</p>]]>
     </summary>
     <title>Tracking ID_5RWW-K4G の通知に関するアナウンスの補足</title>
-    <updated>2026-12-15T04:30:24.243Z</updated>
+    <updated>2026-12-16T01:18:50.376Z</updated>
   </entry>
   <entry>
     <author>
@@ -148,7 +148,7 @@
 <p><a h]]>
     </summary>
     <title>Active / Active で構成された VPN Gateway における Basic SKU の Public IP アドレスのマイグレーションについて</title>
-    <updated>2026-12-15T04:30:24.258Z</updated>
+    <updated>2026-12-16T01:18:50.391Z</updated>
   </entry>
   <entry>
     <author>
@@ -167,7 +167,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの箕輪です。<br>プライベート DNS ゾーンは、仮想ネットワーク上で任意のゾーン名やプライベート エンドポイントで利用する privatelink サブドメインの名前解決を提供する DNS サービスで、仮想ネットワーク上に展開されたリソースの名前解決に影響を与えます。<br>その中で、内部 Azure API Management を利用しているシナリオで、プライベート DNS ゾーンの構成によって Azure サービスへの名前解決が意図せず失敗し接続ができない事象が発生し得ます。このブログでは、要因と考えられる対応策についてご紹介します。</p>]]>
     </summary>
     <title>プライベート DNS ゾーンと内部 Azure API Management を組み合わせる時のベストプラクティス</title>
-    <updated>2026-12-15T04:30:24.248Z</updated>
+    <updated>2026-12-16T01:18:50.381Z</updated>
   </entry>
   <entry>
     <author>
@@ -210,7 +210,7 @@
 <p>Azure ロードバランサー利用時に想定した動作ができないといった時に制]]>
     </summary>
     <title>Azure ロードバランサー利用時の注意点</title>
-    <updated>2026-12-15T04:30:24.095Z</updated>
+    <updated>2026-12-16T01:18:50.234Z</updated>
   </entry>
   <entry>
     <author>
@@ -228,7 +228,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームです。<BR><br>この記事では、Azure VPN Gateway において Basic SKU の Public IP アドレスを使用している場合の標準的なマイグレーション手順と作業時の注意点をご紹介します。<BR><br>また、この記事でご紹介する内容は動画でもご紹介しております。<BR><br>動画では Azure Portal を使用して実際に移行する手順をご確認いただけますので、こちらも併せてご活用ください。<BR></p>]]>
     </summary>
     <title>Basic SKU の Public IP アドレスを使用している Azure VPN Gateway のマイグレーションについて（Basic SKU VPN Gatewayは除く）</title>
-    <updated>2026-12-15T04:30:24.263Z</updated>
+    <updated>2026-12-16T01:18:50.396Z</updated>
   </entry>
   <entry>
     <author>
@@ -246,7 +246,7 @@
       <![CDATA[<div class="alert is-info"><p class="alert-title">Note</p><p>2026 年 3 月現在、本記事で解説している方法は EnableApplicationGatewayNetworkIsolation 機能が有効化された A]]>
     </summary>
     <title>Application Gateway でサブネットを変更する方法</title>
-    <updated>2026-12-15T04:30:24.206Z</updated>
+    <updated>2026-12-16T01:18:50.340Z</updated>
   </entry>
   <entry>
     <author>
@@ -265,7 +265,7 @@
 <p>本記事では、Application Gateway V1 SKU から V2 SKU への移行に関するよくあるお問い合わせについてご紹介します。</p>]]>
     </summary>
     <title>Application Gateway V1 SKU から V2 SKU への移行に関するよくあるお問い合わせ</title>
-    <updated>2026-12-15T04:30:24.200Z</updated>
+    <updated>2026-12-16T01:18:50.334Z</updated>
   </entry>
   <entry>
     <author>
@@ -282,7 +282,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>2028 年に幾つかの古い VM サイズ（D, Ds, Dv2, Dsv2, Ls および F, Fs, Fsv2, Lsv2, G, Gs, Av2, Amv2, B シリーズ）のリタイアが予定されて]]>
     </summary>
     <title>2028 年にリタイア予定の Azure VM サイズについて（D, Ds, Dv2, Dsv2, Ls および F, Fs, Fsv2, Lsv2, G, Gs, Av2, Amv2, B シリーズ）</title>
-    <updated>2026-12-15T04:30:24.395Z</updated>
+    <updated>2026-12-16T01:18:50.516Z</updated>
   </entry>
   <entry>
     <author>
@@ -304,7 +304,7 @@
 <]]>
     </summary>
     <title>NVMe ディスクコントローラー必須の Azure VM サイズについて（Dsv5 から Dsv6 サイズへの変更など）</title>
-    <updated>2026-12-15T04:30:24.606Z</updated>
+    <updated>2026-12-16T01:18:50.709Z</updated>
   </entry>
   <entry>
     <author>
@@ -321,7 +321,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>一部のお客様に <strong>TRACKING ID : J_Z9-7QZ</strong> として「Action required: Update certificates for Azure In]]>
     </summary>
     <title>Action required：Update certificates for Azure Instance Metadata Service の通知の補足</title>
-    <updated>2026-12-15T04:30:24.584Z</updated>
+    <updated>2026-12-16T01:18:50.688Z</updated>
   </entry>
   <entry>
     <author>
@@ -343,7 +343,7 @@
 <p>今回は日本時間 2025 年 10月 17 日に GA (General Availability) されたプレスケーリング機能 (事前スケーリング機能) について紹介します。</p>]]>
     </summary>
     <title>Azure Firewall のプレスケーリング機能 (事前スケーリング機能) について</title>
-    <updated>2026-12-15T04:30:24.230Z</updated>
+    <updated>2026-12-16T01:18:50.363Z</updated>
   </entry>
   <entry>
     <author>
@@ -361,7 +361,7 @@
 <p>本記事では、Microsoft Azure サポートにおける、アドバイザリ区分のお問い合わせにおける対応範囲とベストプラクティスについてご説明します。</p>]]>
     </summary>
     <title>Azure サポートにおけるアドバイザリ (ハウツーやベストプラクティス共有) のお問い合わせにつきまして</title>
-    <updated>2026-12-15T04:30:24.190Z</updated>
+    <updated>2026-12-16T01:18:50.324Z</updated>
   </entry>
   <entry>
     <author>
@@ -381,7 +381,7 @@
       <![CDATA[<p>こんにちは、Azure テクニカル サポート チームの富田です。<br>Azure VM で実行されているゲスト OS のバージョンを一覧表示を行いたいとのお問い合わせをいただくことがございます。<br>実行中の VM の Instance View を取得するコマンドもし]]>
     </summary>
     <title>Azure VM で実行されているゲスト OS のバージョンを一覧表示する</title>
-    <updated>2026-12-15T04:30:24.498Z</updated>
+    <updated>2026-12-16T01:18:50.612Z</updated>
   </entry>
   <entry>
     <author>
@@ -401,6 +401,6 @@
 <p>本ブログでは、Azure Front Door (クラシック) と Azure CDN from Standard (Microsoft CDN クラシック) のマネージド証明書のプロビジョニン]]>
     </summary>
     <title>Azure Front Door (クラシック) と Azure CDN from Standard (Microsoft CDN クラシック) のマネージド証明書のプロビジョニングに関する通知について</title>
-    <updated>2026-12-15T04:30:24.191Z</updated>
+    <updated>2026-12-16T01:18:50.326Z</updated>
   </entry>
 </feed>
