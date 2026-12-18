@@ -17,19 +17,12 @@ tags:
 
 ## Azure VM に対する Windows Server 2016 ESU の適用
 
-Azure VM に対する Windows Server 2016 ESU の適用について、多くのお問い合わせをいただいております。
-Azure VM での Windows Server 2016 ESU 提供は予定されているのもの、利用方法 (適用手順など) については、英語原文の公式ドキュメントに GA の際に提供されるといった点が記載されました。
+Azure VM に対する Windows Server 2016 ESU の適用方法と適用状況の確認について、公式ドキュメントにて手順が公開されました。以下のドキュメントを参照いただけますと幸いです。
 
-■ご参考：[How do I install ESU updates?](https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates#how-do-i-install-esu-updates-)
+■ご参考：[Azure仮想マシン上でESUを有効にする](https://learn.microsoft.com/ja-jp/windows-server/get-started/extended-security-updates-windows-server-2016?tabs=azure-portal%2Conline-activation&pivots=esu-azure-virtual-machines#enable-esus-on-an-azure-virtual-machine)
 
-> Information about Windows Server 2016 ESU installation and update delivery in Azure will be provided when generally available.
-
-つきましては GA の際の、情報公開をお待ちいただきますようお願いいたします。情報が公開され次第、本記事でもその内容を記載・更新させていただきます。
-
-> [!NOTE]
-> 【2026/12/11 更新】お客様の環境の一部で、Azure 上に ESU 適用の通知とボタンが表示され、有効にするとタグが付与されるといった状況を観測しております。  
-> 他方、公開情報として適用方法の情報提供はまだされていない状況のため、引き続き情報公開をお待ちいただけますと幸いでございます。
-
+> [!TIP]
+> Azure ポータル上で、「ESU may be required」といった ESU 有効化を促す表示が出ている場合は、そちらからも同じく ESU タグの有効化が可能と存じます。
 
 ---
 ## ESU の料金について
