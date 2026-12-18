@@ -22,7 +22,7 @@ Azure VM に対する Windows Server 2016 ESU の適用方法と適用状況の�
 ■ご参考：[Azure仮想マシン上でESUを有効にする](https://learn.microsoft.com/ja-jp/windows-server/get-started/extended-security-updates-windows-server-2016?tabs=azure-portal%2Conline-activation&pivots=esu-azure-virtual-machines#enable-esus-on-an-azure-virtual-machine)
 
 > [!TIP]
-> Azure ポータル上で、「ESU may be required」といった ESU 有効化を促す表示が出ている場合は、そちらからも同じく ESU タグの有効化が可能と存じます。
+> Azure ポータル上で、「ESU may be required」といった ESU 有効化を促す表示が出ている場合は、そちらからも同じく ESU タグの有効化が可能と存じます。その場合も、タグを付与後に上記のドキュメントのように OS 内での確認手順も実施をお願いいたします。
 
 ---
 ## ESU の料金について
