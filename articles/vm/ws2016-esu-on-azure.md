@@ -1,7 +1,7 @@
 ---
 title: Azure VM に対する Windows Server 2016 拡張セキュリティ更新プログラム (Extended Security Updates /ESU）の適用
 date: 2026-11-10 9:00:00
-updated: 2026-12-15 9:00:00
+updated: 2026-12-18 11:00:00
 tags:
   - VM
   - Windows
